@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <script>window.__FS_PREVIEW_DATE__="2026-12-09"</script><script src="/preview-shim.js"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fahrschulescope als App aufs Handy legen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <header id="siteHeader"></header>
+  <main>
+    <div class="page-hero">
+      <div class="container">
+        <div class="sec-kicker">Progressive Web-App (PWA)</div>
+        <h1>Fahrschulescope aufs Handy legen</h1>
+        <p class="lead">Ohne App Store: Nutze Fahrschul-Suche, Kostenrechner und Führerschein-Checkliste direkt vom Startbildschirm.</p>
+      </div>
+    </div>
+    <section style="padding-top:34px;">
+      <div class="container split-2">
+        <div class="panel">
+          <h2 style="font-size:1.3rem;margin-bottom:8px;">iPhone &amp; iPad (Safari)</h2>
+          <p style="color:var(--muted);">Tippe unten auf das <b>Teilen-Symbol</b> und wähle anschließend <b>„Zum Home-Bildschirm“</b>.</p>
+        </div>
+        <div class="panel">
+          <h2 style="font-size:1.3rem;margin-bottom:8px;">Android (Chrome)</h2>
+          <p style="color:var(--muted);">Tippe oben rechts auf das Menü (<b>&#8942;</b>) und wähle <b>„App installieren“</b> oder „Zum Startbildschirm hinzufügen“.</p>
+          <button class="btn btn-primary btn-sm" id="installBtn" hidden style="margin-top:12px;">Jetzt installieren</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="siteFooter"></footer>
+  <script src="/js/data.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    let deferred;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault(); deferred = e;
+      const b = document.getElementById("installBtn");
+      if (b) { b.hidden = false; b.onclick = async () => { deferred.prompt(); deferred = null; b.hidden = true; }; }
+    });
+  </script>
+</body>
+</html>

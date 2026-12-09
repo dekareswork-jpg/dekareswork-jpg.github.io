@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <script>window.__FS_PREVIEW_DATE__="2026-12-09"</script><script src="/preview-shim.js"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Document Center: Alle Anträge, Formulare &amp; Checklisten — Fahrschulescope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body class="no-compare-ui">
+  <header id="siteHeader"></header>
+
+  <main>
+    <div class="page-hero">
+      <div class="container">
+        <div class="sec-kicker">Document Center · Alle Unterlagen an einem Ort</div>
+        <h1>Benötigte Dokumente, Vollmachten &amp; Checklisten</h1>
+        <p class="lead">Lade dir alle benötigten Formulare, Behörden-Checklisten, Vollmachten und Vertragshilfen direkt herunter, fülle sie sauber aus oder drucke sie als PDF.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;" id="docCats"></div>
+      </div>
+    </div>
+
+    <section style="padding-top:28px;">
+      <div class="container">
+        <div class="school-grid" id="docsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script src="/js/data.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const { esc } = window.FS;
+      const data = await fetch("/api/documents").then((r) => r.json()).catch(() => ({ documents: [], categories: [] }));
+      const docs = data.documents || [];
+      let activeCat = "";
+
+      function renderCats() {
+        const host = document.getElementById("docCats");
+        const cats = ["", ...(data.categories || [])];
+        host.innerHTML = cats.map((c) => `
+          <button type="button" class="pill-btn ${activeCat === c ? "active" : ""}" onclick="pickDocCat(${JSON.stringify(c)})">${c ? esc(c) : "Alle Dokumente (" + docs.length + ")"}</button>
+        `).join("");
+      }
+
+      function renderDocs() {
+        const list = activeCat ? docs.filter((d) => d.category === activeCat) : docs;
+        document.getElementById("docsGrid").innerHTML = list.map((d) => `
+          <article class="panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                <span class="badge-blue">${esc(d.category)}</span>
+                <small style="color:var(--subtle);font-weight:600;">${esc(d.pages)}</small>
+              </div>
+              <h2 style="font-size:1.15rem;margin-bottom:6px;">${esc(d.title)}</h2>
+              <p style="font-size:0.88rem;color:var(--muted);margin-bottom:10px;">${esc(d.summary)}</p>
+              <ul style="margin-left:18px;font-size:0.83rem;color:var(--muted);display:grid;gap:3px;">
+                ${(d.fields || []).map((f) => `<li>${esc(f)}</li>`).join("")}
+              </ul>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--line-soft);">
+              <a class="btn btn-primary btn-sm" href="/api/documents/${encodeURIComponent(d.slug)}/download" target="_blank">Öffnen &amp; Drucken / PDF &rarr;</a>
+              <a class="btn btn-soft btn-sm" href="/service-center.html">Ausfüllhilfe buchen</a>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      window.pickDocCat = (c) => { activeCat = c; renderCats(); renderDocs(); };
+      renderCats();
+      renderDocs();
+    });
+  </script>
+</body>
+</html>

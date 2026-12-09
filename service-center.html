@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <script>window.__FS_PREVIEW_DATE__="2026-12-09"</script><script src="/preview-shim.js"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Service Center: Begleitung, Übersetzung &amp; Extras — Fahrschulescope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body class="no-compare-ui">
+  <header id="siteHeader"></header>
+
+  <main>
+    <div class="page-hero">
+      <div class="container">
+        <div class="sec-kicker">Service Center · Zusatzleistungen auf Wunsch</div>
+        <h1>Mehr als Beratung: Wir begleiten dich persönlich vor Ort</h1>
+        <p class="lead">Du möchtest, dass wir dich direkt zur Fahrschule bringen, beim Gespräch übersetzen, Behördentermine erledigen oder deinen Führerschein übersetzen lassen? Buche genau das, was du brauchst.</p>
+      </div>
+    </div>
+
+    <section style="padding-top:28px;">
+      <div class="container" style="display:grid;gap:26px;">
+        <div class="school-grid" id="svcCards"></div>
+
+        <div class="panel" id="svcFormBox" style="max-width:780px;margin:0 auto;width:100%;border:2px solid var(--primary);">
+          <div class="sec-kicker">Direkt anfragen</div>
+          <h2 style="font-size:1.35rem;margin-bottom:12px;">Service Center Leistung beauftragen</h2>
+          <form id="svcForm" style="display:grid;gap:12px;">
+            <div class="field">
+              <label for="svType">Gewünschter Service *</label>
+              <select id="svType" name="service_type" required></select>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label for="svName">Vor- und Nachname *</label><input id="svName" name="name" required placeholder="z. B. Emre Yildiz" /></div>
+              <div class="field"><label for="svEmail">E-Mail *</label><input id="svEmail" name="email" type="email" required placeholder="name@mail.de" /></div>
+            </div>
+            <div class="grid-3">
+              <div class="field"><label for="svPhone">Telefon</label><input id="svPhone" name="phone" type="tel" placeholder="0176..." /></div>
+              <div class="field"><label for="svCity">Stadt *</label><input id="svCity" name="city" required placeholder="z. B. Leverkusen" /></div>
+              <div class="field"><label for="svDate">Wunschdatum</label><input id="svDate" name="preferred_date" type="date" /></div>
+            </div>
+            <div class="field"><label for="svDetails">Wünsche &amp; Details</label><textarea id="svDetails" name="details" rows="3" placeholder="z. B. Abholung am Bahnhof, welche Sprache oder welches Dokument übersetzt werden soll..."></textarea></div>
+            <button class="btn btn-coral" type="submit">Service verbindlich anfragen &rarr;</button>
+            <div class="form-msg" id="svMsg" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script src="/js/data.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const { esc, eur, showMsg } = window.FS;
+      const data = await fetch("/api/services").then((r) => r.json()).catch(() => ({ services: [] }));
+      const list = data.services || [];
+
+      document.getElementById("svcCards").innerHTML = list.map((s) => `
+        <article class="panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <span class="badge-featured">${esc(s.badge)}</span>
+              <strong style="font-family:'JetBrains Mono',monospace;color:var(--primary);">${eur(s.priceEur)}</strong>
+            </div>
+            <h3 style="font-size:1.15rem;margin-bottom:6px;">${esc(s.title)}</h3>
+            <p style="font-size:0.88rem;color:var(--muted);margin-bottom:10px;">${esc(s.description)}</p>
+            <ul style="margin-left:18px;font-size:0.83rem;color:var(--muted);display:grid;gap:3px;">
+              ${(s.includes || []).map((x) => `<li>${esc(x)}</li>`).join("")}
+            </ul>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="pickService('${esc(s.type)}')">Auswählen (${eur(s.priceEur)}) &darr;</button>
+        </article>
+      `).join("");
+
+      const sel = document.getElementById("svType");
+      sel.innerHTML = list.map((s) => `<option value="${esc(s.type)}">${esc(s.title)} — ${eur(s.priceEur)}</option>`).join("")
+        + `<option value="custom">Individueller Extra-Wunsch</option>`;
+
+      window.pickService = (type) => {
+        sel.value = type;
+        document.getElementById("svcFormBox").scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+
+      document.getElementById("svcForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("svMsg");
+        msg.hidden = true;
+        const r = await fetch("/api/services", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            service_type: sel.value,
+            name: document.getElementById("svName").value,
+            email: document.getElementById("svEmail").value,
+            phone: document.getElementById("svPhone").value,
+            city: document.getElementById("svCity").value,
+            preferred_date: document.getElementById("svDate").value,
+            details: document.getElementById("svDetails").value
+          })
+        }).then((x) => x.json());
+        if (r.ok) {
+          showMsg(msg, "ok", "✓ Deine Service-Anfrage wurde gespeichert! Unser Team meldet sich kurzfristig bei dir.");
+          e.target.reset();
+        } else showMsg(msg, "err", r.error || "Fehler beim Absenden.");
+      });
+    });
+  </script>
+</body>
+</html>

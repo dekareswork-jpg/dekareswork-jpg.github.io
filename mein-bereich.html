@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <script>window.__FS_PREVIEW_DATE__="2026-12-09"</script><script src="/preview-shim.js"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mein Bereich (Basic / Pro / Ultra) — Fahrschulescope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body class="no-compare-ui">
+  <header id="siteHeader"></header>
+
+  <main>
+    <div class="page-hero">
+      <div class="container">
+        <div class="sec-kicker">Privates Hintergrund-Profil · Kein öffentliches Matching</div>
+        <h1>Mein Bereich &amp; Persönlicher Führerschein-Begleiter</h1>
+        <p class="lead">Wähle deinen Tarif (Basic, Pro oder Ultra für 1, 2 oder 3 Monate), verfolge deine Fahrschul-Anfragen und nutze deinen persönlichen KI- oder Fachberater.</p>
+      </div>
+    </div>
+
+    <!-- Guest Auth + Plan Selection View -->
+    <section id="guestView" style="padding-top:28px;">
+      <div class="container" style="display:grid;gap:26px;">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
+            <div>
+              <div class="sec-kicker" style="margin:0;">Schritt 1 · Laufzeit wählen</div>
+              <h2 style="font-size:1.35rem;">Mitgliedschaft für 1, 2 oder 3 Monate</h2>
+            </div>
+            <div class="duration-switch" id="stuDurSwitch">
+              <button type="button" class="dur-btn on" data-m="1">1 Monat</button>
+              <button type="button" class="dur-btn" data-m="2">2 Monate</button>
+              <button type="button" class="dur-btn" data-m="3">3 Monate (Sparpreis)</button>
+            </div>
+          </div>
+
+          <div class="pricing-grid-3" id="stuPlansGrid"></div>
+        </div>
+
+        <div class="split-2">
+          <div class="panel">
+            <div class="sec-kicker">Bereits Mitglied?</div>
+            <h2 style="font-size:1.35rem;margin-bottom:12px;">Anmelden</h2>
+            <form id="stuLoginForm" style="display:grid;gap:12px;">
+              <div class="field"><label for="slEmail">E-Mail *</label><input id="slEmail" type="email" required placeholder="name@mail.de" /></div>
+              <div class="field"><label for="slPass">Passwort *</label><input id="slPass" type="password" required /></div>
+              <button class="btn btn-primary" type="submit">Einloggen</button>
+              <div class="form-msg" id="slMsg" hidden></div>
+            </form>
+            <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <small style="color:var(--subtle);font-weight:700;">Demo-Zugänge:</small>
+              <button type="button" class="mini-btn" onclick="fillStudentDemo('aylin@beispiel.de','Schueler2026!')">Ultra Demo (Aylin)</button>
+              <button type="button" class="mini-btn" onclick="fillStudentDemo('lukas@beispiel.de','Schueler2026!')">Pro Demo (Lukas)</button>
+            </div>
+          </div>
+
+          <div class="panel" id="registerBox">
+            <div class="sec-kicker"><span>Neu registrieren</span> · <span id="pickedPlanLbl">Pro · 1 Monat</span></div>
+            <h2 style="font-size:1.35rem;margin-bottom:12px;">Privates Profil erstellen</h2>
+            <form id="stuRegForm" style="display:grid;gap:11px;">
+              <input type="hidden" id="srPlan" value="pro" />
+              <input type="hidden" id="srMonths" value="1" />
+              <div class="grid-2">
+                <div class="field"><label for="srName">Vor- und Nachname *</label><input id="srName" required placeholder="z. B. Lukas Weber" /></div>
+                <div class="field"><label for="srEmail">E-Mail *</label><input id="srEmail" type="email" required placeholder="name@mail.de" /></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label for="srPass">Passwort (mind. 6 Zeichen) *</label><input id="srPass" type="password" minlength="6" required /></div>
+                <div class="field"><label for="srPhone">Handynummer</label><input id="srPhone" type="tel" placeholder="0176..." /></div>
+              </div>
+              <div class="grid-3">
+                <div class="field"><label for="srCity">Stadt</label><input id="srCity" placeholder="z. B. Leverkusen" /></div>
+                <div class="field"><label for="srClass">Führerscheinklasse</label><select id="srClass"></select></div>
+                <div class="field"><label for="srLang">Wunschsprache</label><select id="srLang"></select></div>
+              </div>
+              <button class="btn btn-coral" type="submit">Konto &amp; Tarif aktivieren &rarr;</button>
+              <div class="form-msg" id="srMsg" hidden></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authenticated Student Portal View -->
+    <section id="portalView" hidden style="padding-top:24px;">
+      <div class="container">
+        <div class="panel" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+          <div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <span class="badge-partner" id="stuPlanBadge">PRO</span>
+              <span class="tag" id="stuExpiryBadge">Aktiv</span>
+              <span class="badge" style="background:var(--surface-soft);color:var(--muted);">Privates Hintergrund-Profil (nicht öffentlich)</span>
+            </div>
+            <h2 id="stuWelcome" style="font-size:1.5rem;margin-top:6px;">Hallo!</h2>
+            <p id="stuAdvisorLine" style="font-size:0.88rem;color:var(--muted);"></p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-soft btn-sm" href="/suche.html">Fahrschule suchen</a>
+            <button class="btn btn-coral btn-sm" type="button" id="stuLogoutBtn">Abmelden</button>
+          </div>
+        </div>
+
+        <div class="portal-tabs" role="tablist">
+          <button type="button" class="portal-tab on" data-ptab="ai">Persönlicher KI &amp; Berater</button>
+          <button type="button" class="portal-tab" data-ptab="leads">Meine Anfragen &amp; Verträge</button>
+          <button type="button" class="portal-tab" data-ptab="plan">Tarif &amp; Profildaten</button>
+          <button type="button" class="portal-tab" data-ptab="services">Service Center Buchungen</button>
+        </div>
+
+        <!-- Tab: AI & Advisor -->
+        <div id="ptab-ai" class="panel" style="display:grid;gap:14px;">
+          <div id="aiLockedBanner" hidden class="form-msg" style="background:var(--coral-soft);color:#9A3412;border:1px solid #FDBA74;">
+            Dein aktueller Tarif (Basic) beinhaltet die Angebotsvermittlung. Für den 24/7 persönlichen KI-Assistenten oder persönlichen Berater wechsle oben auf Pro oder Ultra.
+          </div>
+          <div id="aiChatArea" style="display:grid;gap:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div>
+                <div class="sec-kicker" style="margin:0;">Persönlicher Assistent</div>
+                <h3 style="font-size:1.18rem;">Frage deine KI oder deinen persönlichen Berater</h3>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="mini-btn" onclick="askQuickAi('Welche Unterlagen brauche ich jetzt als Nächstes?')">Unterlagen-Check</button>
+                <button type="button" class="mini-btn" onclick="askQuickAi('Was kostet Klasse B197 in meiner Stadt?')">Kosten-Check</button>
+                <button type="button" class="mini-btn" onclick="askQuickAi('Erkläre mir die Schritte zur Umschreibung.')">Umschreibung</button>
+              </div>
+            </div>
+            <div class="chat-thread" id="stuChatThread"></div>
+            <form id="stuChatForm" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+              <input id="stuChatInput" placeholder="Frage stellen (z. B. Welche Fahrschule passt zu mir oder wie geht Code 95?)..." style="flex:1;min-width:220px;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;" required />
+              <label id="toAdvisorWrap" hidden style="display:inline-flex;align-items:center;gap:6px;font-size:0.84rem;font-weight:700;cursor:pointer;">
+                <input type="checkbox" id="toAdvisorChk" style="accent-color:var(--coral);" /> Direkt an Berater
+              </label>
+              <button class="btn btn-primary" type="submit">Senden &rarr;</button>
+            </form>
+            <div class="form-msg" id="chatErrMsg" hidden></div>
+          </div>
+        </div>
+
+        <!-- Tab: Leads & Contract Confirmation -->
+        <div id="ptab-leads" class="panel" hidden style="display:grid;gap:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+            <div>
+              <div class="sec-kicker" style="margin:0;">Angebotsvermittlung &amp; Vorteilscodes</div>
+              <h3 style="font-size:1.2rem;">Deine Anfragen &amp; Vertragsbestätigung</h3>
+            </div>
+            <form id="codeConfirmForm" style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="confirmRefInput" placeholder="Code z. B. FS-XXXXXX" style="height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font-family:'JetBrains Mono',monospace;" required />
+              <button class="btn btn-coral btn-sm" type="submit">Vertrag per Code bestätigen</button>
+            </form>
+          </div>
+          <div id="stuLeadsList" style="display:grid;gap:12px;"></div>
+        </div>
+
+        <!-- Tab: Plan & Private Profile -->
+        <div id="ptab-plan" hidden style="display:grid;gap:18px;">
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+              <div>
+                <div class="sec-kicker" style="margin:0;">Mitgliedschaft wechseln oder verlängern</div>
+                <h3 style="font-size:1.2rem;">Dein Tarif</h3>
+              </div>
+              <div class="duration-switch" id="upDurSwitch">
+                <button type="button" class="dur-btn on" data-m="1">1 Monat</button>
+                <button type="button" class="dur-btn" data-m="2">2 Monate</button>
+                <button type="button" class="dur-btn" data-m="3">3 Monate</button>
+              </div>
+            </div>
+            <div class="pricing-grid-3" id="upPlansGrid"></div>
+          </div>
+
+          <div class="panel">
+            <div class="sec-kicker">Privates Profil bearbeiten</div>
+            <form id="stuProfileForm" style="display:grid;gap:12px;margin-top:10px;">
+              <div class="grid-3">
+                <div class="field"><label for="spName">Name</label><input id="spName" required /></div>
+                <div class="field"><label for="spPhone">Telefon</label><input id="spPhone" /></div>
+                <div class="field"><label for="spCity">Stadt</label><input id="spCity" /></div>
+              </div>
+              <div class="grid-3">
+                <div class="field"><label for="spZip">PLZ</label><input id="spZip" /></div>
+                <div class="field"><label for="spClass">Klasse</label><select id="spClass"></select></div>
+                <div class="field"><label for="spLang">Sprache</label><select id="spLang"></select></div>
+              </div>
+              <div><button class="btn btn-primary btn-sm" type="submit">Änderungen speichern</button></div>
+              <div class="form-msg" id="spMsg" hidden></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Tab: Services -->
+        <div id="ptab-services" class="panel" hidden style="display:grid;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <div class="sec-kicker" style="margin:0;">Service Center</div>
+              <h3 style="font-size:1.2rem;">Gebuchte Zusatzleistungen</h3>
+            </div>
+            <a class="btn btn-coral btn-sm" href="/service-center.html">Neuen Service buchen &rarr;</a>
+          </div>
+          <div id="stuServicesList" style="display:grid;gap:10px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const { esc, populateClassSelect, populateLangSelect, showMsg } = window.FS;
+      populateClassSelect(document.getElementById("srClass"), false);
+      populateLangSelect(document.getElementById("srLang"), "");
+      populateClassSelect(document.getElementById("spClass"), false);
+      populateLangSelect(document.getElementById("spLang"), "");
+
+      const plansData = await fetch("/api/plans").then((r) => r.json()).catch(() => ({ student: [] }));
+      const plans = plansData.student || [];
+      let selectedPlan = new URLSearchParams(location.search).get("plan") || "pro";
+      if (!["basic", "pro", "ultra"].includes(selectedPlan)) selectedPlan = "pro";
+      let selectedMonths = 1;
+      let upMonths = 1;
+      let currentStudent = null;
+
+      function renderGuestPlans() {
+        const grid = document.getElementById("stuPlansGrid");
+        grid.innerHTML = plans.map((p) => {
+          const isSel = p.code === selectedPlan;
+          const cls = p.code === "ultra" ? "plan-card is-ultra" : (p.code === "pro" ? "plan-card is-popular" : "plan-card");
+          return `
+            <div class="${cls}" style="${isSel ? "outline:3px solid #2563EB;outline-offset:2px;" : ""}">
+              <div>
+                <div class="sec-kicker" style="margin:0;">${esc(p.badge)}</div>
+                <h3 style="font-size:1.35rem;margin-top:4px;${p.code === "ultra" ? "color:#fff;" : ""}">${esc(p.name)}</h3>
+                <div class="plan-price" style="margin:10px 0;${p.code === "ultra" ? "color:#fff;" : ""}">${p.durations[selectedMonths]} € <small>/ ${selectedMonths} Mon.</small></div>
+                <p class="plan-sub" style="font-size:0.85rem;margin-bottom:12px;">${esc(p.tagline)}</p>
+                <ul class="plan-list">${p.features.map((f) => `<li>&#10003; ${esc(f)}</li>`).join("")}</ul>
+              </div>
+              <button type="button" class="btn ${isSel ? "btn-coral" : "btn-soft"}" onclick="pickGuestPlan('${p.code}')">
+                ${isSel ? "✓ Ausgewählt" : `${esc(p.name)} wählen`}
+              </button>
+            </div>`;
+        }).join("");
+        const activeObj = plans.find((x) => x.code === selectedPlan) || plans[1];
+        document.getElementById("srPlan").value = selectedPlan;
+        document.getElementById("srMonths").value = String(selectedMonths);
+        if (activeObj) {
+          document.getElementById("pickedPlanLbl").textContent = `${activeObj.name} · ${selectedMonths} Monat(e) · ${activeObj.durations[selectedMonths]} €`;
+        }
+      }
+
+      window.pickGuestPlan = (code) => {
+        selectedPlan = code;
+        renderGuestPlans();
+        document.getElementById("registerBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      };
+
+      window.fillStudentDemo = (email, pass) => {
+        document.getElementById("slEmail").value = email;
+        document.getElementById("slPass").value = pass;
+      };
+
+      document.querySelectorAll("#stuDurSwitch .dur-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          selectedMonths = Number(b.dataset.m || 1);
+          document.querySelectorAll("#stuDurSwitch .dur-btn").forEach((x) => x.classList.toggle("on", x === b));
+          renderGuestPlans();
+        });
+      });
+
+      function renderStudentPortal(st) {
+        currentStudent = st;
+        document.getElementById("guestView").hidden = true;
+        document.getElementById("portalView").hidden = false;
+        document.getElementById("stuPlanBadge").textContent = String(st.plan || "basic").toUpperCase();
+        document.getElementById("stuExpiryBadge").textContent = st.planExpiresAt
+          ? `Aktiv bis ${st.planExpiresAt.slice(0, 10)} (${st.billingMonths} Mon.)`
+          : "Aktiv";
+        document.getElementById("stuWelcome").textContent = `Hallo ${st.name}!`;
+        document.getElementById("stuAdvisorLine").textContent = st.plan === "ultra"
+          ? `Zugewiesener persönlicher Berater: ${st.assignedAdvisor || "Fachberater-Team"} · Standort: ${st.city || "Deutschland"}`
+          : `Standort: ${st.city || "Deutschland"} · Klasse ${st.licenseClass || "B"}`;
+
+        const canAi = ["pro", "ultra"].includes(st.plan);
+        document.getElementById("aiLockedBanner").hidden = canAi;
+        document.getElementById("aiChatArea").hidden = !canAi;
+        document.getElementById("toAdvisorWrap").hidden = st.plan !== "ultra";
+
+        const thread = document.getElementById("stuChatThread");
+        thread.innerHTML = (st.messages || []).map((m) => `
+          <div class="chat-msg from-${esc(m.sender)}">
+            <small style="display:block;font-size:0.72rem;opacity:0.75;margin-bottom:2px;">${m.sender === "student" ? "Du" : (m.sender === "advisor" ? "Persönlicher Berater" : "KI-Assistent")}</small>
+            ${esc(m.message)}
+          </div>
+        `).join("") || `<p style="color:var(--muted);">Noch keine Nachrichten. Stell deine erste Frage!</p>`;
+        thread.scrollTop = thread.scrollHeight;
+
+        const leadsEl = document.getElementById("stuLeadsList");
+        leadsEl.innerHTML = (st.leads || []).length ? st.leads.map((l) => `
+          <div class="panel" style="padding:16px;">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div>
+                <b>${l.type === "anfrage" ? "Direktanfrage" : "Platz-Alarm"} · Klasse ${esc(l.licenseClass)}</b>
+                <small style="color:var(--subtle);margin-left:6px;">${esc(l.city)} · ${esc(String(l.createdAt).slice(0, 10))}</small>
+              </div>
+              ${l.refCode ? `<span class="ref-code-pill">Code: ${esc(l.refCode)}</span>` : ""}
+            </div>
+            <div style="display:grid;gap:8px;">
+              ${(l.schools || []).map((sc) => `
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 12px;border-radius:10px;background:var(--surface-soft);">
+                  <div>
+                    <b>${esc(sc.schoolName)}</b> <small style="color:var(--muted);">(${esc(sc.schoolCity)})</small>
+                    ${sc.refCode ? `<span class="ref-code-pill" style="margin-left:6px;">${esc(sc.refCode)}</span>` : ""}
+                  </div>
+                  <div style="display:flex;gap:8px;align-items:center;">
+                    ${sc.contractSigned
+                      ? `<span class="badge-partner">&#10003; Vertrag bestätigt (${esc(sc.contractStatus)})</span>`
+                      : `<button class="btn btn-coral btn-sm" type="button" onclick="confirmStudentContract(${sc.deliveryId})">Vertrag unterschrieben bestätigen</button>`}
+                  </div>
+                </div>
+              `).join("") || `<small style="color:var(--muted);">Wird an passende Fahrschulen vermittelt…</small>`}
+            </div>
+          </div>
+        `).join("") : `<p style="color:var(--muted);">Noch keine Anfragen über dieses Profil gesendet. <a href="/suche.html" style="color:var(--primary);text-decoration:underline;">Jetzt Fahrschulen vergleichen &rarr;</a></p>`;
+
+        const upGrid = document.getElementById("upPlansGrid");
+        upGrid.innerHTML = plans.map((p) => {
+          const isCur = p.code === st.plan;
+          return `
+            <div class="plan-card ${p.code === "pro" ? "is-popular" : (p.code === "ultra" ? "is-ultra" : "")}">
+              <div>
+                <h4 style="font-size:1.2rem;${p.code === "ultra" ? "color:#fff;" : ""}">${esc(p.name)}</h4>
+                <div class="plan-price" style="margin:6px 0;${p.code === "ultra" ? "color:#fff;" : ""}">${p.durations[upMonths]} € <small>/ ${upMonths} Mon.</small></div>
+                <p class="plan-sub" style="font-size:0.84rem;">${esc(p.tagline)}</p>
+              </div>
+              <button type="button" class="btn ${isCur ? "btn-soft" : "btn-coral"} btn-sm" onclick="switchStudentPlan('${p.code}')">
+                ${isCur ? `Aktuell (${upMonths} Mon. verlängern)` : `Auf ${esc(p.name)} wechseln`}
+              </button>
+            </div>`;
+        }).join("");
+
+        document.getElementById("spName").value = st.name || "";
+        document.getElementById("spPhone").value = st.phone || "";
+        document.getElementById("spCity").value = st.city || "";
+        document.getElementById("spZip").value = st.zip || "";
+        document.getElementById("spClass").value = st.licenseClass || "B";
+        document.getElementById("spLang").value = st.preferredLanguage || "Deutsch";
+
+        const svcEl = document.getElementById("stuServicesList");
+        svcEl.innerHTML = (st.services || []).length ? st.services.map((sv) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px solid var(--line-soft);border-radius:12px;">
+            <div><b>${esc(sv.service_title)}</b><br><small style="color:var(--muted);">${esc(sv.city)} · ${esc(sv.preferred_date || "Flexibel")}</small></div>
+            <div><span class="badge-blue">${esc(sv.status)}</span> <b style="margin-left:8px;">${sv.price_eur} €</b></div>
+          </div>
+        `).join("") : `<p style="color:var(--muted);">Noch keine Zusatzleistungen gebucht.</p>`;
+      }
+
+      window.switchStudentPlan = async (plan) => {
+        const res = await fetch("/api/student/plan", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ plan, months: upMonths })
+        }).then((r) => r.json());
+        if (res.ok) renderStudentPortal(res.student);
+      };
+
+      window.confirmStudentContract = async (deliveryId) => {
+        const res = await fetch("/api/student/contracts", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ deliveryId })
+        }).then((r) => r.json());
+        if (res.ok) renderStudentPortal(res.student);
+      };
+
+      window.askQuickAi = (text) => {
+        document.getElementById("stuChatInput").value = text;
+        document.getElementById("stuChatForm").requestSubmit();
+      };
+
+      document.querySelectorAll("#upDurSwitch .dur-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          upMonths = Number(b.dataset.m || 1);
+          document.querySelectorAll("#upDurSwitch .dur-btn").forEach((x) => x.classList.toggle("on", x === b));
+          if (currentStudent) renderStudentPortal(currentStudent);
+        });
+      });
+
+      document.querySelectorAll(".portal-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".portal-tab").forEach((b) => b.classList.remove("on"));
+          btn.classList.add("on");
+          ["ai", "leads", "plan", "services"].forEach((t) => {
+            document.getElementById("ptab-" + t).hidden = t !== btn.dataset.ptab;
+          });
+        });
+      });
+
+      document.getElementById("stuLoginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("slMsg");
+        msg.hidden = true;
+        const r = await fetch("/api/student/login", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: document.getElementById("slEmail").value, password: document.getElementById("slPass").value })
+        }).then((x) => x.json());
+        if (r.ok) renderStudentPortal(r.student);
+        else showMsg(msg, "err", r.error || "Anmeldung fehlgeschlagen.");
+      });
+
+      document.getElementById("stuRegForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("srMsg");
+        msg.hidden = true;
+        const r = await fetch("/api/student/register", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: document.getElementById("srName").value,
+            email: document.getElementById("srEmail").value,
+            password: document.getElementById("srPass").value,
+            phone: document.getElementById("srPhone").value,
+            city: document.getElementById("srCity").value,
+            licenseClass: document.getElementById("srClass").value,
+            preferredLanguage: document.getElementById("srLang").value,
+            plan: selectedPlan,
+            months: selectedMonths
+          })
+        }).then((x) => x.json());
+        if (r.ok) renderStudentPortal(r.student);
+        else showMsg(msg, "err", r.error || "Registrierung fehlgeschlagen.");
+      });
+
+      document.getElementById("stuLogoutBtn").addEventListener("click", async () => {
+        await fetch("/api/student/logout", { method: "POST" });
+        location.reload();
+      });
+
+      document.getElementById("stuChatForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const inp = document.getElementById("stuChatInput");
+        const errEl = document.getElementById("chatErrMsg");
+        errEl.hidden = true;
+        const txt = inp.value.trim();
+        if (!txt) return;
+        inp.value = "";
+        const r = await fetch("/api/student/ai-chat", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: txt, toAdvisor: document.getElementById("toAdvisorChk").checked })
+        }).then((x) => x.json());
+        if (r.ok) renderStudentPortal(r.student);
+        else showMsg(errEl, "err", r.error || "Fehler beim Senden.");
+      });
+
+      document.getElementById("codeConfirmForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const code = document.getElementById("confirmRefInput").value.trim();
+        const r = await fetch("/api/student/contracts", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ refCode: code })
+        }).then((x) => x.json());
+        if (r.ok) { document.getElementById("confirmRefInput").value = ""; renderStudentPortal(r.student); }
+        else alert(r.error || "Code nicht gefunden.");
+      });
+
+      document.getElementById("stuProfileForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("spMsg");
+        const r = await fetch("/api/student/profile", {
+          method: "PATCH", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: document.getElementById("spName").value,
+            phone: document.getElementById("spPhone").value,
+            city: document.getElementById("spCity").value,
+            zip: document.getElementById("spZip").value,
+            licenseClass: document.getElementById("spClass").value,
+            preferredLanguage: document.getElementById("spLang").value
+          })
+        }).then((x) => x.json());
+        if (r.ok) { renderStudentPortal(r.student); showMsg(msg, "ok", "✓ Profildaten gespeichert."); }
+      });
+
+      renderGuestPlans();
+      const me = await fetch("/api/student/me").then((r) => r.json()).catch(() => ({ ok: false }));
+      if (me.ok && me.student) renderStudentPortal(me.student);
+    });
+  </script>
+</body>
+</html>
