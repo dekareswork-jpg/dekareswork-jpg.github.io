@@ -3,13 +3,14 @@
 <head>
   <script>window.__FS_PREVIEW_DATE__="2026-12-09"</script><script src="/preview-shim.js"></script>
   <meta charset="utf-8" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Fahrschulescope — Über 8.700 Fahrschulen in Deutschland finden &amp; vergleichen</title>
   <meta name="description" content="Finde und vergleiche über 8.700 Fahrschulen in ganz Deutschland mit KI-Assistent, transparenten Preisen, Kostenrechner und Platz-Alarm." />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/app.css" />
 </head>
 <body>
@@ -18,7 +19,7 @@
   <main>
     <!-- Executive Hero Stage with Animated Berlin A100 Driving Backdrop -->
     <div class="stage-wrap" id="heroStageWrap">
-      <img id="heroBgMedia" class="hero-video-layer" src="/img/berlin-a100.webp" alt="" aria-hidden="true" decoding="async" />
+      <video id="heroBgMedia" class="hero-video-layer" autoplay muted loop playsinline preload="auto" poster="/img/berlin-a100-poster.webp" aria-hidden="true" tabindex="-1"><source src="/img/berlin-a100.mp4" type="video/mp4" /></video>
       <div class="hero-video-scrim" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-split">
@@ -313,28 +314,28 @@
         </div>
 
         <div class="hub-grid-4">
-          <a class="hub-card reveal" href="/suche.html">
-            <span class="badge-partner" style="width:fit-content;">01 · Fahrschule finden</span>
+          <a class="hub-card" href="/suche.html">
+            <span class="hub-tag">Fahrschule finden</span>
             <h3>Fahrschulen vergleichen</h3>
-            <p style="font-size:0.88rem;color:var(--muted);">Über 8.700 Standorte, transparente Preise, B197 Automatik, Wunschsprache &amp; direkte Angebotsvermittlung.</p>
+            <p style="font-size:0.9rem;color:var(--muted);">Über 8.700 Standorte, transparente Preise, B197 Automatik, Wunschsprache &amp; direkte Angebotsvermittlung.</p>
           </a>
 
-          <a class="hub-card reveal" style="transition-delay:60ms;" href="/kod95.html">
-            <span class="badge-blue" style="width:fit-content;">02 · Berufskraftfahrer</span>
+          <a class="hub-card" href="/kod95.html">
+            <span class="hub-tag">Berufskraftfahrer</span>
             <h3>Code 95 Prüfungen &amp; Kurse</h3>
-            <p style="font-size:0.88rem;color:var(--muted);">IHK Grundqualifikation, 5-Module-Weiterbildung (35 Std.) und Kombi-Pakete C/CE &amp; D deutschlandweit finden.</p>
+            <p style="font-size:0.9rem;color:var(--muted);">IHK Grundqualifikation, 5-Module-Weiterbildung (35 Std.) und Kombi-Pakete C/CE &amp; D deutschlandweit finden.</p>
           </a>
 
-          <a class="hub-card reveal" style="transition-delay:120ms;" href="/dokumente.html">
-            <span class="badge" style="background:var(--emerald-soft);color:var(--emerald);width:fit-content;">03 · Leitfaden &amp; Docs</span>
+          <a class="hub-card" href="/dokumente.html">
+            <span class="hub-tag">Leitfaden &amp; Docs</span>
             <h3>Document Center &amp; Wissen</h3>
-            <p style="font-size:0.88rem;color:var(--muted);">Alle 12+ Pflicht-Dokumente zum Download, 6-Schritte-Behördenguide und Erklärvideos.</p>
+            <p style="font-size:0.9rem;color:var(--muted);">Alle 12+ Pflicht-Dokumente zum Download, 6-Schritte-Behördenguide und Erklärvideos.</p>
           </a>
 
-          <a class="hub-card reveal" style="transition-delay:180ms;" href="/service-center.html">
-            <span class="badge-featured" style="width:fit-content;">04 · Service Center</span>
+          <a class="hub-card" href="/service-center.html">
+            <span class="hub-tag">Service Center</span>
             <h3>Persönliche Extras</h3>
-            <p style="font-size:0.88rem;color:var(--muted);">Begleitung zur Fahrschule, Übersetzungen, Behördenservice &amp; Schnellstart-Termine flexibel dazubuchen.</p>
+            <p style="font-size:0.9rem;color:var(--muted);">Begleitung zur Fahrschule, Übersetzungen, Behördenservice &amp; Schnellstart-Termine flexibel dazubuchen.</p>
           </a>
         </div>
       </div>
@@ -412,7 +413,7 @@
         </div>
 
         <div class="process-grid">
-          <a class="card tilt proc-card reveal" href="/suche.html">
+          <a class="card proc-card" href="/suche.html">
             <div class="proc-top">
               <span class="proc-num">01</span>
               <span class="proc-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
@@ -421,7 +422,7 @@
             <p>Preise, Automatik B197, freie Plätze &amp; Unterrichtssprachen direkt vergleichen.</p>
           </a>
 
-          <a class="card tilt proc-card reveal" style="transition-delay:60ms;" href="/fuehrerschein.html">
+          <a class="card proc-card" href="/fuehrerschein.html">
             <div class="proc-top">
               <span class="proc-num">02</span>
               <span class="proc-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg></span>
@@ -430,7 +431,7 @@
             <p>Sehtest, Erste-Hilfe-Kurse &amp; Führerscheinstelle direkt für deine Stadt.</p>
           </a>
 
-          <a class="card tilt proc-card reveal" style="transition-delay:120ms;" href="/platz-alarm.html">
+          <a class="card proc-card" href="/platz-alarm.html">
             <div class="proc-top">
               <span class="proc-num">03</span>
               <span class="proc-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
@@ -439,7 +440,7 @@
             <p>Unverbindlich direkt anfragen oder bei vollen Listen den Platz-Alarm nutzen.</p>
           </a>
 
-          <a class="card tilt proc-card reveal" style="transition-delay:180ms;" href="/kosten.html">
+          <a class="card proc-card" href="/kosten.html">
             <div class="proc-top">
               <span class="proc-num">04</span>
               <span class="proc-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
@@ -477,7 +478,7 @@
     <section>
       <div class="container">
         <div class="split-2">
-          <div class="card tilt calc-card reveal">
+          <div class="card calc-card">
             <div>
               <div class="sec-kicker">Live-Rechner · Klasse B</div>
               <div class="calc-top">
@@ -488,7 +489,7 @@
             <div>
               <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;margin-bottom:6px;">
                 <span>Normale Fahrstunden:</span>
-                <output id="miniCalcOut" style="font-family:'JetBrains Mono',monospace;color:var(--primary);">16 Stunden (65 €)</output>
+                <output id="miniCalcOut" style="font-variant-numeric:tabular-nums;color:var(--primary);">16 Stunden (65 €)</output>
               </div>
               <input type="range" id="miniCalcRange" min="10" max="40" value="16" />
             </div>
@@ -512,13 +513,13 @@
             </div>
           </div>
 
-          <div class="card tilt guide-card reveal" style="transition-delay:80ms;">
+          <div class="card guide-card">
             <div>
               <div class="sec-kicker">Dein Weg &amp; Checkliste</div>
               <h3 style="font-size:1.22rem;font-weight:800;margin-bottom:10px;">Was du vor der ersten Stunde brauchst</h3>
               <div class="check-mini">
-                <div class="cm-row"><span>1. Sehtest (Optiker / Augenarzt)</span><span style="color:var(--subtle);font-family:'JetBrains Mono',monospace;">6–10 €</span></div>
-                <div class="cm-row"><span>2. Erste-Hilfe-Kurs (9 UE)</span><span style="color:var(--subtle);font-family:'JetBrains Mono',monospace;">50–60 €</span></div>
+                <div class="cm-row"><span>1. Sehtest (Optiker / Augenarzt)</span><span style="color:var(--subtle);font-variant-numeric:tabular-nums;">6–10 €</span></div>
+                <div class="cm-row"><span>2. Erste-Hilfe-Kurs (9 UE)</span><span style="color:var(--subtle);font-variant-numeric:tabular-nums;">50–60 €</span></div>
                 <div class="cm-row"><span>3. Antrag bei der Führerscheinstelle</span><span style="color:var(--primary);font-weight:700;">Vor Ort / Online</span></div>
               </div>
             </div>
@@ -555,7 +556,7 @@
     <!-- Section 5: Partner B2B Band (Business Basic / Pro / Ultra) -->
     <section>
       <div class="container">
-        <div class="partner-band reveal">
+        <div class="partner-band">
           <div>
             <span class="badge" style="background:rgba(255,255,255,0.14);color:#BFDBFE;">Für Fahrschulen · Business Basic / Pro / Ultra</span>
             <h2 style="margin-top:10px;color:#fff;">Selbst verkaufen. Monats-Reports &amp; Top-Platzierung nutzen.</h2>
@@ -571,7 +572,7 @@
           <div class="pricing-mini">
             <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
               <span style="font-size:0.86rem;font-weight:700;color:#93C5FD;">Business Pro &amp; Ultra</span>
-              <strong style="font-family:'JetBrains Mono',monospace;font-size:1.45rem;">ab 49 € / Mon.</strong>
+              <strong style="font-variant-numeric:tabular-nums;font-size:1.45rem;">ab 49 € / Mon.</strong>
             </div>
             <ul>
               <li>&#10003; Eigenes Login: Preise, Fotos, Video, Filialen &amp; Team selbst pflegen</li>
@@ -738,7 +739,7 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      const { DATA, attachGeoAutocomplete, wireLicensePicker, wireLanguagePicker, wireStage4Picker, saveSearchPrefs, renderSchoolCard, mountMotion, eur } = window.FS;
+      const { DATA, attachGeoAutocomplete, wireLicensePicker, wireLanguagePicker, wireStage4Picker, saveSearchPrefs, renderSchoolCard, eur } = window.FS;
       const boot = window.FS_BOOT || { partners: [], stats: { totalSchools: 8708 } };
 
       const badge = document.getElementById("heroStatsBadge");
@@ -986,7 +987,6 @@
         else if (homeFlt === "fast") list = list.filter((s) => (s.start || 9) <= 2);
         grid.innerHTML = list.slice(0, 6).map((s) => renderSchoolCard(s)).join("");
         if (window.FS_I18N && window.FS_I18N.translateElement) window.FS_I18N.translateElement(grid);
-        if (mountMotion) mountMotion();
       }
       document.querySelectorAll("[data-home-flt]").forEach((btn) => {
         btn.addEventListener("click", () => {

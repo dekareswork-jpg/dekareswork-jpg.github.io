@@ -3,11 +3,12 @@
 <head>
   <script>window.__FS_PREVIEW_DATE__="2026-12-09"</script><script src="/preview-shim.js"></script>
   <meta charset="utf-8" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Führerschein Kostenrechner Klasse B (2026) — Fahrschulescope</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/app.css" />
 </head>
 <body>
@@ -100,10 +101,10 @@
         document.getElementById("cTotal").textContent = eur(total);
 
         document.getElementById("cLines").innerHTML = `
-          <tr><th>Grundgebühr</th><td style="font-family:'JetBrains Mono',monospace;">${eur(b)}</td></tr>
-          <tr><th>${n} Übungsstunden à ${eur(l)}</th><td style="font-family:'JetBrains Mono',monospace;">${eur(n * l)}</td></tr>
-          <tr><th>12 Sonderfahrten à ${eur(sp)}</th><td style="font-family:'JetBrains Mono',monospace;">${eur(12 * sp)}</td></tr>
-          <tr><th>Prüfungsvorstellung &amp; TÜV/DEKRA</th><td style="font-family:'JetBrains Mono',monospace;">${eur(ex)}</td></tr>
+          <tr><th>Grundgebühr</th><td style="font-variant-numeric:tabular-nums;">${eur(b)}</td></tr>
+          <tr><th>${n} Übungsstunden à ${eur(l)}</th><td style="font-variant-numeric:tabular-nums;">${eur(n * l)}</td></tr>
+          <tr><th>12 Sonderfahrten à ${eur(sp)}</th><td style="font-variant-numeric:tabular-nums;">${eur(12 * sp)}</td></tr>
+          <tr><th>Prüfungsvorstellung &amp; TÜV/DEKRA</th><td style="font-variant-numeric:tabular-nums;">${eur(ex)}</td></tr>
         `;
       }
       ids.forEach((id) => document.getElementById(id).addEventListener("input", calc));

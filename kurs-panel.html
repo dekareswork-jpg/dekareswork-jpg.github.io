@@ -3,11 +3,12 @@
 <head>
   <script>window.__FS_PREVIEW_DATE__="2026-12-09"</script><script src="/preview-shim.js"></script>
   <meta charset="utf-8" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Fahrschul-Business-Portal (Login &amp; Self-Service) — Fahrschulescope</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/app.css" />
 </head>
 <body class="no-compare-ui">
@@ -522,7 +523,7 @@
         const lb = document.getElementById("spLeadsBody");
         lb.innerHTML = (data.leads || []).length ? data.leads.map((l) => `
           <tr>
-            <td style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;">${esc(String(l.createdAt).slice(0, 10))}<br><span class="ref-code-pill">${esc(l.refCode || "—")}</span></td>
+            <td style="font-variant-numeric:tabular-nums;font-size:0.78rem;">${esc(String(l.createdAt).slice(0, 10))}<br><span class="ref-code-pill">${esc(l.refCode || "—")}</span></td>
             <td><b>${esc(l.name)}</b><br><small style="color:var(--muted);">${esc(l.email)} · ${esc(l.phone)} · Kl. ${esc(l.licenseClass)} (${esc(l.language)})</small></td>
             <td><b>#${l.shortlistRank || 1}</b></td>
             <td>${l.contractSigned ? `<span class="badge-partner">&#10003; ${esc(l.contractStatus)} (${eur(l.contractValueEur)} / Prov: ${eur(l.commissionEur)})</span>` : `<span class="badge">Offen</span>`}</td>

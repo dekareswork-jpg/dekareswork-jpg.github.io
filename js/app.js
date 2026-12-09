@@ -181,7 +181,6 @@
               </div>
             </div>
             <a class="btn btn-ghost-dark btn-sm" href="/mein-bereich.html">Mein Bereich</a>
-            <a class="btn btn-ghost-dark btn-sm" href="/kurs-panel.html">Kurs-Login</a>
             <a class="btn btn-primary btn-sm" href="/suche.html" data-i18n="search_btn">Fahrschule finden</a>
             <a class="mob-search-btn" href="/suche.html" aria-label="Fahrschule finden">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -850,9 +849,8 @@
         : (s.street ? `${s.street} · Verzeichnis` : "Basiseintrag · Warteschlange"));
     const btnLbl = s.partner && s.termine && s.termine.length ? "Termin wählen" : "Anfragen";
 
-    setTimeout(bindMotionCards, 0);
     return `
-      <article class="school-card tilt ${isSel ? "selected" : ""} ${isFeat ? "is-featured" : ""}">
+      <article class="school-card ${isSel ? "selected" : ""} ${isFeat ? "is-featured" : ""}">
         <div class="sc-top-zone">
           <div class="sc-meta-row">
             <span class="sc-dist">
@@ -876,11 +874,11 @@
         </div>
         <div class="sc-bot-zone">
           <div>
-            <div class="sc-price-main"><strong>${priceMain}</strong>${priceUnit ? `<small>${priceUnit}</small>` : ""}</div>
+            <div class="sc-price-main${s.basicOnly ? " is-text" : ""}"><strong>${priceMain}</strong>${priceUnit ? `<small>${priceUnit}</small>` : ""}</div>
             <div class="sc-price-sub">${esc(priceSub)}</div>
           </div>
           <div class="sc-bot-btns">
-            <button class="btn ${isSel ? "btn-primary" : "btn-soft"} btn-sm" type="button" onclick="window.FS.toggleSelect('${esc(s.id)}')" title="Vergleichen">${isSel ? "&#10003;" : "+"}</button>
+            <button class="btn ${isSel ? "btn-primary" : "btn-soft"} btn-sm" type="button" onclick="window.FS.toggleSelect('${esc(s.id)}')" title="Vergleichen" aria-pressed="${isSel}" aria-label="${esc(s.name)} zum Vergleich ${isSel ? "entfernen" : "hinzufügen"}">${isSel ? "&#10003;" : "+"}</button>
             <button class="btn btn-coral btn-sm" type="button" onclick="window.FS.openSingleQuote('${esc(s.id)}')">
               <span>${esc(btnLbl)}</span>
               <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
@@ -948,37 +946,6 @@
         keepalive: true
       }).catch(() => {});
     } catch {}
-  }
-
-  let motionBoundObs = null;
-  function bindMotionCards() {
-    if (!motionBoundObs && "IntersectionObserver" in window) {
-      motionBoundObs = new IntersectionObserver((entries) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting) { en.target.classList.add("in"); motionBoundObs.unobserve(en.target); }
-        });
-      }, { threshold: 0.06 });
-    }
-    document.querySelectorAll(".reveal:not(.in)").forEach((el) => {
-      if (motionBoundObs) motionBoundObs.observe(el);
-      else el.classList.add("in");
-    });
-    const canTilt = !window.matchMedia || window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (!canTilt) return;
-    document.querySelectorAll(".card.tilt, .school-card.tilt").forEach((card) => {
-      if (card.dataset.tiltBound) return;
-      card.dataset.tiltBound = "1";
-      card.addEventListener("pointermove", (e) => {
-        const r = card.getBoundingClientRect();
-        const x = e.clientX - r.left, y = e.clientY - r.top;
-        card.style.setProperty("--mx", x + "px");
-        card.style.setProperty("--my", y + "px");
-        const rx = ((y / r.height) - 0.5) * -3.8;
-        const ry = ((x / r.width) - 0.5) * 3.8;
-        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
-      });
-      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
-    });
   }
 
   const LICENSE_CATEGORIES = [
@@ -1211,7 +1178,6 @@
     renderStage4Html,
     wireStage4Picker,
     renderSchoolCard,
-    mountMotion: bindMotionCards,
     showMsg,
     sendForm,
     trackFunnel,
@@ -1249,7 +1215,6 @@
   function bootSharedApp() {
     mountSharedChrome();
     renderQuoteBar();
-    bindMotionCards();
     fetch("/api/hit?p=" + encodeURIComponent(location.pathname || "/")).catch(() => {});
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
   }
