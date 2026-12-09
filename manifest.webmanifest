@@ -1,0 +1,9 @@
+{
+  "name": "Fahrschulescope",
+  "short_name": "Fahrschulescope",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#FAFBFD",
+  "theme_color": "#2563EB",
+  "description": "Über 8.700 Fahrschulen in ganz Deutschland vergleichen – Preise, Automatik B197, Sprachen & freie Plätze."
+}

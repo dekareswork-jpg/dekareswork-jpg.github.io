@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <script>window.__FS_PREVIEW_DATE__="2026-12-09"</script><script src="/preview-shim.js"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Freie Plätze melden — Fahrschulescope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <header id="siteHeader"></header>
+  <main>
+    <div class="page-hero">
+      <div class="container">
+        <div class="sec-kicker">Für Fahrschulen · Dauert 30 Sekunden</div>
+        <h1>Freie Plätze melden.</h1>
+        <p class="lead">Fahrschulen mit freien Plätzen zeigen wir weiter oben an – und der Platz-Alarm leitet passende Schüler an Sie weiter.</p>
+      </div>
+    </div>
+    <section style="padding-top:34px;">
+      <div class="container" style="max-width:780px;">
+        <div class="panel">
+          <form id="slotForm" style="display:grid;gap:14px;" novalidate>
+            <input type="hidden" name="type" value="plaetze" />
+            <div class="hp" aria-hidden="true"><label>Website<input name="website_hp" tabindex="-1" autocomplete="off" /></label></div>
+            <div class="grid-2">
+              <div class="field"><label for="uName">Name der Fahrschule *</label><input id="uName" name="school_name" required /></div>
+              <div class="field"><label for="uMail">Ihre E-Mail beim Profil *</label><input id="uMail" name="email" type="email" required /></div>
+            </div>
+            <div class="grid-3">
+              <div class="field"><label for="uSlots">Freie Plätze jetzt *</label><input id="uSlots" name="slots" type="number" min="0" required value="4" /></div>
+              <div class="field"><label for="uStart">Start möglich in *</label><select id="uStart" name="start_weeks" required><option value="1">sofort / 1 Woche</option><option value="2">2 Wochen</option><option value="4">ca. 4 Wochen</option><option value="8">ca. 2 Monaten</option></select></div>
+              <div class="field"><label for="uClass">Für welche Klassen?</label><input id="uClass" name="classes" placeholder="z. B. B, BF17, B197" /></div>
+            </div>
+            <div class="field"><label for="uNote">Preisänderungen oder Hinweise</label><textarea id="uNote" name="note" placeholder="z. B. Neuer Intensivkurs startet nächste Woche"></textarea></div>
+            <label style="display:flex;gap:8px;align-items:flex-start;font-size:0.86rem;color:var(--muted);cursor:pointer;">
+              <input type="checkbox" name="agree_truth" required style="margin-top:4px;accent-color:var(--primary);" />
+              <span>Ich bin berechtigt, für diese Fahrschule Angaben zu machen.</span>
+            </label>
+            <button class="btn btn-primary" type="submit">Plätze aktualisieren</button>
+            <div class="form-msg" id="slotMsg" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="siteFooter"></footer>
+  <script src="/js/data.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const s = new URLSearchParams(location.search).get("schule");
+      if (s) document.getElementById("uName").value = s;
+      window.FS.sendForm(document.getElementById("slotForm"), document.getElementById("slotMsg"), "✓ Danke! Wir aktualisieren Ihre freien Plätze nach Prüfung im Cockpit.");
+    });
+  </script>
+</body>
+</html>

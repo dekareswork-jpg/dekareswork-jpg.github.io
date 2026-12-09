@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <script>window.__FS_PREVIEW_DATE__="2026-12-09"</script><script src="/preview-shim.js"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Cockpit — Fahrschulescope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <style>
+    .ck-bar { background: #0F172A; color: #fff; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .ck-bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .ck-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.08rem; letter-spacing: -0.02em; }
+    .ck-badge { background: rgba(37, 99, 235, 0.25); border: 1px solid rgba(147, 197, 253, 0.3); color: #BFDBFE; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .ck-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 22px; }
+    .ck-kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow-sm); }
+    .ck-kpi small { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--subtle); font-weight: 700; }
+    .ck-kpi strong { display: block; font-family: "JetBrains Mono", monospace; font-size: 1.65rem; font-weight: 800; color: var(--ink); margin: 4px 0; }
+    .ck-kpi span { font-size: 0.82rem; color: var(--muted); }
+    .ck-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 24px 0 16px; }
+    .ck-tab { padding: 10px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-weight: 700; font-size: 0.9rem; cursor: pointer; color: var(--muted); transition: all 0.15s; }
+    .ck-tab.on { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 8px 20px -8px rgba(37,99,235,0.45); }
+    .ck-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .ck-filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; flex: 1; }
+    .ck-filters input, .ck-filters select { height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-weight: 600; font-size: 0.88rem; }
+    .status-pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+    .st-free { background: var(--emerald-soft); color: var(--emerald); }
+    .st-bill { background: #FFF7ED; color: #C2410C; border: 1px solid #FDBA74; }
+    .st-paid { background: var(--primary-soft); color: var(--primary); }
+    .st-disp { background: var(--danger-soft); color: var(--danger); }
+    .st-muted { background: var(--surface-soft); color: var(--subtle); }
+    .mini-btns { display: inline-flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
+    .mini-btn { padding: 3px 8px; border-radius: 7px; border: 1px solid var(--line); background: var(--surface); font-size: 0.74rem; font-weight: 700; cursor: pointer; color: var(--ink); }
+    .mini-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .login-shell { min-height: calc(100vh - 120px); display: grid; place-items: center; padding: 32px 16px; }
+    [hidden] { display: none !important; }
+    .login-card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 30px; box-shadow: var(--shadow-lg); }
+    @media (max-width: 960px) { .ck-kpis { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) {
+      .ck-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; margin: 18px 0 12px; }
+      .ck-tabs::-webkit-scrollbar { display: none; }
+      .ck-tab { flex-shrink: 0; white-space: nowrap; padding: 9px 14px; font-size: 0.85rem; }
+      .ck-filters { width: 100%; }
+      .ck-filters input, .ck-filters select { width: 100%; min-width: 0 !important; font-size: 16px; }
+      #dashBox .panel { padding: 14px; }
+      .login-card { padding: 22px 16px; border-radius: 18px; }
+    }
+    @media (max-width: 560px) { .ck-kpis { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="ck-bar">
+    <div class="container ck-bar-inner">
+      <div class="ck-brand">
+        <span>Fahrschulescope Cockpit</span>
+        <span class="ck-badge">Deutschland · 16 Bundesländer</span>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <div style="display:inline-flex;gap:4px;background:rgba(255,255,255,0.08);padding:3px;border-radius:10px;">
+          <button class="mini-btn" type="button" onclick="window.FS_I18N&&window.FS_I18N.applyLang('de')" style="background:transparent;color:#E2E8F0;border:0;">DE</button>
+          <button class="mini-btn" type="button" onclick="window.FS_I18N&&window.FS_I18N.applyLang('tr')" style="background:transparent;color:#E2E8F0;border:0;">TR</button>
+          <button class="mini-btn" type="button" onclick="window.FS_I18N&&window.FS_I18N.applyLang('en')" style="background:transparent;color:#E2E8F0;border:0;">EN</button>
+        </div>
+        <a class="btn btn-soft btn-sm" href="/" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2);color:#fff;">Zur Website</a>
+        <a class="btn btn-soft btn-sm" id="csvBtn" href="/api/admin/export/leads.csv" hidden style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2);color:#fff;">CSV-Export</a>
+        <button class="btn btn-coral btn-sm" id="logoutBtn" hidden type="button">Abmelden</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Login View -->
+    <div id="loginBox" class="login-shell">
+      <div class="login-card">
+        <div class="sec-kicker">Partner- &amp; Lead-Verwaltung</div>
+        <h1 style="font-size:1.75rem;margin-bottom:8px;">Cockpit Anmeldung</h1>
+        <p style="color:var(--muted);font-size:0.92rem;margin-bottom:18px;">Anfragen weiterleiten, 3-Gratis-Kontingent &amp; 15-€-Abrechnung prüfen und Fahrschulen in allen 16 Bundesländern verwalten.</p>
+        <form id="loginForm" style="display:grid;gap:12px;">
+          <div class="field"><label for="admUser">Benutzername</label><input id="admUser" name="username" value="admin" required autocomplete="username" /></div>
+          <div class="field"><label for="admPass">Passwort</label><input id="admPass" name="password" type="password" required placeholder="Passwort eingeben" autocomplete="current-password" /></div>
+          <button class="btn btn-primary" type="submit">Einloggen</button>
+          <div class="form-msg" id="loginMsg" hidden></div>
+        </form>
+        <p style="margin-top:14px;font-size:0.78rem;color:var(--subtle);">Standardzugang (Lokal): <code>admin</code> / <code>Fahrschulescope2026!</code></p>
+      </div>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="dashBox" class="container" hidden style="padding-bottom:60px;">
+      <div class="ck-kpis" id="kpiRow"></div>
+
+      <div class="ck-tabs" role="tablist">
+        <button class="ck-tab on" data-tab="leads" type="button">Schüler-Anfragen &amp; Verträge</button>
+        <button class="ck-tab" data-tab="billing" type="button">Business-Abos &amp; Provisionen</button>
+        <button class="ck-tab" data-tab="schools" type="button">8.700+ Fahrschulen &amp; Logins</button>
+        <button class="ck-tab" data-tab="apps" type="button">Partner- &amp; Platzmeldungen</button>
+        <button class="ck-tab" data-tab="students" type="button">Schüler (Basic/Pro/Ultra)</button>
+        <button class="ck-tab" data-tab="services" type="button">Service Center</button>
+      </div>
+
+      <!-- Tab 1: Leads -->
+      <section id="tab-leads" class="panel" style="padding:20px;">
+        <div class="ck-toolbar">
+          <div>
+            <h2 style="font-size:1.2rem;">Eingegangene Anfragen &amp; Platz-Alarme</h2>
+            <p style="font-size:0.84rem;color:var(--muted);">Direktzuweisungen, Abrechnungsstatus (3 gratis, danach 15 €), Duplikate und Einspruchsverwaltung.</p>
+          </div>
+          <button class="btn btn-soft btn-sm" id="reloadLeadsBtn" type="button">Aktualisieren</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Datum</th>
+                <th>Typ &amp; Schüler</th>
+                <th>Wunsch / Ort</th>
+                <th>Zuweisung &amp; Abrechnung</th>
+                <th>Aktion</th>
+              </tr>
+            </thead>
+            <tbody id="leadsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 2: Billing & Funnel -->
+      <section id="tab-billing" hidden style="display:grid;gap:20px;">
+        <div class="panel" style="padding:20px;">
+          <h2 style="font-size:1.2rem;margin-bottom:4px;">Business-Tarife, Shortlist-Rankings &amp; Vertragsprovisionen (€)</h2>
+          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:14px;">Übersicht aller Business Pro / Ultra Fahrschulen, 3er-Shortlist Platzierungen (#1 / #2) und abgeschlossenen Verträge.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fahrschule &amp; Tarif</th>
+                  <th>Stadt / BL</th>
+                  <th>Shortlist #1 / #2</th>
+                  <th>Verträge / Leads</th>
+                  <th>Abo (€)</th>
+                  <th>Offene Prov. (€)</th>
+                  <th>Bezahlt (€)</th>
+                </tr>
+              </thead>
+              <tbody id="billingBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="split-2">
+          <div class="panel" style="padding:20px;">
+            <h3 style="font-size:1.08rem;margin-bottom:10px;">Funnel-Schritte</h3>
+            <div id="funnelBox" style="display:grid;gap:8px;font-size:0.88rem;"></div>
+          </div>
+          <div class="panel" style="padding:20px;">
+            <h3 style="font-size:1.08rem;margin-bottom:10px;">Meistbesuchte Seiten</h3>
+            <div id="hitsBox" style="display:grid;gap:8px;font-size:0.88rem;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Paginated Schools -->
+      <section id="tab-schools" class="panel" hidden style="padding:20px;">
+        <div class="ck-toolbar">
+          <div class="ck-filters">
+            <input id="scSearch" placeholder="Name, Stadt, Stadtteil oder PLZ..." style="min-width:240px;" />
+            <select id="scBl"><option value="">Alle 16 Bundesländer</option></select>
+            <label style="display:inline-flex;gap:6px;align-items:center;font-size:0.86rem;font-weight:700;cursor:pointer;">
+              <input id="scPartnerOnly" type="checkbox" style="accent-color:var(--primary);" /> Nur Partner
+            </label>
+            <button class="btn btn-primary btn-sm" id="scFilterBtn" type="button">Filtern</button>
+          </div>
+          <button class="btn btn-coral btn-sm" id="newSchoolBtn" type="button">+ Neue Fahrschule</button>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;font-size:0.85rem;color:var(--muted);">
+          <span id="scCountInfo">Lade Fahrschulen...</span>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-soft btn-sm" id="scPrevBtn" type="button">&larr; Zurück</button>
+            <button class="btn btn-soft btn-sm" id="scNextBtn" type="button">Weiter &rarr;</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fahrschule</th>
+                <th>Ort / PLZ / BL</th>
+                <th>Status</th>
+                <th>Plätze</th>
+                <th>Preise (B)</th>
+                <th>Aktionen</th>
+              </tr>
+            </thead>
+            <tbody id="schoolsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 4: Partner Applications -->
+      <section id="tab-apps" class="panel" hidden style="padding:20px;">
+        <div class="ck-toolbar">
+          <div>
+            <h2 style="font-size:1.2rem;">Eingereichte Partner-Anträge &amp; Platz-Meldungen</h2>
+            <p style="font-size:0.84rem;color:var(--muted);">Freischalten aktualisiert das Fahrschul-Profil sofort und schaltet den gewünschten Business-Tarif frei.</p>
+          </div>
+          <button class="btn btn-soft btn-sm" id="reloadAppsBtn" type="button">Aktualisieren</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Eingang</th>
+                <th>Typ</th>
+                <th>Fahrschule &amp; Ort</th>
+                <th>Konditionen / Plätze</th>
+                <th>Status</th>
+                <th>Aktion</th>
+              </tr>
+            </thead>
+            <tbody id="appsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 5: Students (Basic / Pro / Ultra) & Ultra Advisor Chat -->
+      <section id="tab-students" class="panel" hidden style="padding:20px;">
+        <div class="ck-toolbar">
+          <div>
+            <h2 style="font-size:1.2rem;">Schüler-Mitgliedschaften (Basic / Pro / Ultra)</h2>
+            <p style="font-size:0.84rem;color:var(--muted);">Hintergrund-Profile und direkte Antworten für Ultra-Mitglieder als persönlicher Berater.</p>
+          </div>
+          <button class="btn btn-soft btn-sm" id="reloadStudentsBtn" type="button">Aktualisieren</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Schüler</th>
+                <th>Ort &amp; Klasse</th>
+                <th>Tarif &amp; Laufzeit</th>
+                <th>Berater</th>
+                <th>Aktion</th>
+              </tr>
+            </thead>
+            <tbody id="studentsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 6: Service Center Orders -->
+      <section id="tab-services" class="panel" hidden style="padding:20px;">
+        <div class="ck-toolbar">
+          <div>
+            <h2 style="font-size:1.2rem;">Service Center Aufträge</h2>
+            <p style="font-size:0.84rem;color:var(--muted);">Zusatzleistungen wie Begleitung zur Fahrschule, Übersetzungen und Behördenservice.</p>
+          </div>
+          <button class="btn btn-soft btn-sm" id="reloadServicesBtn" type="button">Aktualisieren</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Datum</th>
+                <th>Kunde</th>
+                <th>Leistung &amp; Preis</th>
+                <th>Details</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="servicesBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Route Lead Modal -->
+  <dialog id="routeModal">
+    <div class="modal-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <h3 style="font-size:1.2rem;">Anfrage an Fahrschulen leiten (max. 4)</h3>
+        <button class="btn btn-soft btn-sm" type="button" onclick="document.getElementById('routeModal').close()">&#10005;</button>
+      </div>
+      <p id="routeLeadInfo" style="font-size:0.88rem;color:var(--muted);margin-bottom:12px;"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <input id="routeQuery" placeholder="Stadt oder Fahrschule suchen..." style="flex:1;min-width:160px;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;" />
+        <button class="btn btn-primary btn-sm" id="routeSearchBtn" type="button">Suchen</button>
+      </div>
+      <div id="routeCandidates" style="display:grid;gap:8px;max-height:280px;overflow-y:auto;margin-bottom:14px;"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-soft btn-sm" type="button" onclick="document.getElementById('routeModal').close()">Abbrechen</button>
+        <button class="btn btn-coral btn-sm" id="routeSubmitBtn" type="button">Zuweisen &amp; verbuchen</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- School Edit / Create Modal -->
+  <dialog id="schoolModal">
+    <div class="modal-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 id="scModalTitle" style="font-size:1.2rem;">Fahrschule bearbeiten</h3>
+        <button class="btn btn-soft btn-sm" type="button" onclick="document.getElementById('schoolModal').close()">&#10005;</button>
+      </div>
+      <form id="scForm" style="display:grid;gap:12px;">
+        <input type="hidden" id="sfId" />
+        <div class="grid-2">
+          <div class="field"><label>Name *</label><input id="sfName" required /></div>
+          <div class="field"><label>Stadt *</label><input id="sfCity" required /></div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>PLZ</label><input id="sfZip" /></div>
+          <div class="field"><label>Bundesland</label><select id="sfBl"></select></div>
+          <div class="field"><label>Stadtteil</label><input id="sfDistrict" /></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Straße &amp; Nr.</label><input id="sfStreet" /></div>
+          <div class="field"><label>E-Mail</label><input id="sfEmail" type="email" /></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Telefon</label><input id="sfPhone" /></div>
+          <div class="field"><label>Website</label><input id="sfWebsite" /></div>
+        </div>
+        <div class="grid-4">
+          <div class="field"><label>Grundbetrag (€)</label><input id="sfBase" type="number" min="0" value="0" /></div>
+          <div class="field"><label>Übungsstd (€)</label><input id="sfLesson" type="number" min="0" value="0" /></div>
+          <div class="field"><label>Sonderfahrt (€)</label><input id="sfSpecial" type="number" min="0" value="0" /></div>
+          <div class="field"><label>Freie Plätze</label><input id="sfSlots" type="number" min="0" value="0" /></div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Start (Wochen)</label><input id="sfStart" type="number" min="0" value="2" /></div>
+          <div class="field"><label>Business-Tarif</label>
+            <select id="sfBizPlan">
+              <option value="business_basic">Business Basic (0 €)</option>
+              <option value="business_pro">Business Pro (49 €/Mon.)</option>
+              <option value="business_ultra">Business Ultra (99 €/Mon. · Top)</option>
+            </select>
+          </div>
+          <div class="field"><label>Provision (%)</label><input id="sfComm" type="number" step="0.5" min="0" value="8" /></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Top-Städte (kommagetrennt, z. B. Leverkusen)</label><input id="sfFeatCities" placeholder="Leverkusen, Köln" /></div>
+          <div class="field"><label>Werbebudget (€)</label><input id="sfAdBudget" type="number" min="0" value="0" /></div>
+        </div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;padding:6px 0;">
+          <label style="display:flex;gap:6px;align-items:center;font-size:0.88rem;font-weight:700;"><input id="sfPartner" type="checkbox" /> Aktiver Partner</label>
+          <label style="display:flex;gap:6px;align-items:center;font-size:0.88rem;font-weight:700;"><input id="sfFeatured" type="checkbox" /> Top-Platzierung (Gesponsert)</label>
+          <label style="display:flex;gap:6px;align-items:center;font-size:0.88rem;font-weight:700;"><input id="sfVerified" type="checkbox" checked /> Verifiziert</label>
+          <label style="display:flex;gap:6px;align-items:center;font-size:0.88rem;font-weight:700;"><input id="sfHidden" type="checkbox" /> Verbergen</label>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+          <button class="btn btn-soft btn-sm" type="button" onclick="document.getElementById('schoolModal').close()">Abbrechen</button>
+          <button class="btn btn-primary btn-sm" type="submit">Speichern</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script>
+    const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+    const eur = (n) => Number(n || 0).toLocaleString("de-DE") + " €";
+    const fmtDate = (iso) => iso ? String(iso).slice(0, 16).replace("T", " ") : "";
+
+    const state = {
+      scOffset: 0,
+      scLimit: 50,
+      scTotal: 0,
+      schoolsCache: {},
+      routeLeadId: null,
+      routeSelected: new Set()
+    };
+
+    const STATUS_MAP = {
+      free_trial: ["Gratis-Test (0 €)", "st-free"],
+      referral_active: ["Vermittlung aktiv", "st-free"],
+      billable: ["Offen", "st-bill"],
+      contract_verified: ["Vertrag bestätigt", "st-paid"],
+      paid: ["Bezahlt", "st-paid"],
+      duplicate_waived: ["30T-Duplikat (0 €)", "st-muted"],
+      disputed: ["Einspruch", "st-disp"],
+      refunded: ["Erstattet (0 €)", "st-muted"],
+      queued: ["Wartend", "st-muted"]
+    };
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, {
+        headers: opts.body ? { "Content-Type": "application/json" } : {},
+        ...opts,
+        body: opts.body ? JSON.stringify(opts.body) : undefined
+      });
+      const data = await res.json().catch(() => ({ ok: false, error: "Ungültige Antwort" }));
+      if (!res.ok || data.ok === false) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
+    function initBlSelects() {
+      const blMap = (window.FS_DATA && window.FS_DATA.bundeslaender) || {};
+      const entries = Array.isArray(blMap) ? blMap : Object.entries(blMap);
+      const scBl = document.getElementById("scBl");
+      const sfBl = document.getElementById("sfBl");
+      entries.forEach(([code, name]) => {
+        scBl.add(new Option(`${name} (${code})`, code));
+        sfBl.add(new Option(`${name} (${code})`, code));
+      });
+    }
+
+    async function checkAuth() {
+      try {
+        await api("/api/admin/me");
+        showDash();
+      } catch {
+        document.getElementById("loginBox").hidden = false;
+        document.getElementById("dashBox").hidden = true;
+        document.getElementById("logoutBtn").hidden = true;
+        document.getElementById("csvBtn").hidden = true;
+      }
+    }
+
+    async function showDash() {
+      document.getElementById("loginBox").hidden = true;
+      document.getElementById("dashBox").hidden = false;
+      document.getElementById("logoutBtn").hidden = false;
+      document.getElementById("csvBtn").hidden = false;
+      await Promise.all([loadOverview(), loadLeads(), loadApps(), loadStudents(), loadServices()]);
+      await loadSchools();
+    }
+
+    async function loadOverview() {
+      const data = await api("/api/admin/overview");
+      const k = data.kpis;
+      document.getElementById("kpiRow").innerHTML = `
+        <div class="ck-kpi">
+          <small>Schüler-Anfragen &amp; Verträge</small>
+          <strong>${k.totalLeads}</strong>
+          <span>${k.contractsSignedCount || 0} Verträge · ${k.activeStudentsCount || 0} Schüler-Abos</span>
+        </div>
+        <div class="ck-kpi">
+          <small>Business-Partner</small>
+          <strong>${k.activePartners}</strong>
+          <span>${k.businessProCount || 0} Pro · ${k.businessUltraCount || 0} Ultra</span>
+        </div>
+        <div class="ck-kpi">
+          <small>Umsatz (Abos + Provision)</small>
+          <strong>${eur(k.totalRevenueEur)}</strong>
+          <span>Abos: ${eur(k.subscriptionRevenueEur)} · Prov.: ${eur(k.commissionRevenueEur)}</span>
+        </div>
+        <div class="ck-kpi">
+          <small>Offene Aufgaben</small>
+          <strong>${(k.pendingApps || 0) + (k.pendingServicesCount || 0)}</strong>
+          <span>${k.pendingApps || 0} Anträge · ${k.pendingServicesCount || 0} Service Center</span>
+        </div>
+      `;
+
+      document.getElementById("billingBody").innerHTML = data.partnerBilling.length
+        ? data.partnerBilling.map((p) => `
+          <tr>
+            <td><b>${esc(p.name)}</b><br /><span class="badge">${esc(String(p.business_plan || "business_pro").replace("_", " ").toUpperCase())}</span> ${p.is_featured ? '<span class="badge-featured">Top</span>' : ""}</td>
+            <td>${esc(p.city)}${p.district ? " · " + esc(p.district) : ""} <span class="badge">${esc(p.bl)}</span></td>
+            <td><b>#${p.rank1Count || 0}</b> / #${p.rank2Count || 0}</td>
+            <td><b>${p.contractsSigned || 0} Verträge</b> (${p.referralsTotal || 0} Leads)</td>
+            <td><b>${eur(p.plan_price_eur)}</b></td>
+            <td><b style="color:${p.uncollectedEur > 0 ? "#C2410C" : "var(--muted)"};">${eur(p.uncollectedEur)}</b></td>
+            <td><b style="color:var(--emerald);">${eur(p.paidEur)}</b></td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="7" style="color:var(--muted);">Noch keine Partner-Abrechnungen vorhanden.</td></tr>`;
+
+      document.getElementById("funnelBox").innerHTML = data.funnel.length
+        ? data.funnel.map((f) => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--surface-soft);"><code>${esc(f.step)}</code><b>${f.cnt}</b></div>`).join("")
+        : `<p style="color:var(--muted);">Noch keine Funnel-Ereignisse.</p>`;
+
+      document.getElementById("hitsBox").innerHTML = data.topHits.length
+        ? data.topHits.map((h) => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--surface-soft);"><code>${esc(h.path)}</code><b>${h.count}</b></div>`).join("")
+        : `<p style="color:var(--muted);">Noch keine Seitenaufrufe.</p>`;
+    }
+
+    async function loadLeads() {
+      const data = await api("/api/admin/leads");
+      const tb = document.getElementById("leadsBody");
+      if (!data.leads.length) {
+        tb.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">Noch keine Schüler-Anfragen eingegangen.</td></tr>`;
+        return;
+      }
+      tb.innerHTML = data.leads.map((l) => {
+        const typeBadge = l.type === "anfrage"
+          ? `<span class="badge badge-blue">Direktanfrage</span>`
+          : `<span class="badge" style="background:#FFF7ED;color:#C2410C;">Platz-Alarm</span>`;
+        const delHtml = l.deliveries.length
+          ? l.deliveries.map((d) => {
+              const [lbl, cls] = STATUS_MAP[d.billing_status] || [d.billing_status, "st-muted"];
+              return `
+                <div style="margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed var(--line);">
+                  <div><b>${esc(d.school_name)}</b> <small style="color:var(--subtle);">(${esc(d.school_city)})</small></div>
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px;">
+                    <span class="status-pill ${cls}">${esc(lbl)} ${d.ref_code ? "· " + esc(d.ref_code) : ""} ${d.contract_signed ? "· Vertrag " + eur(d.commission_eur) : ""}</span>
+                    <div class="mini-btns">
+                      ${!d.contract_signed ? `<button class="mini-btn" type="button" onclick="confirmAdminContract(${d.id})">Vertrag bestätigen</button>` : ""}
+                      ${d.billing_status !== "paid" ? `<button class="mini-btn" type="button" onclick="setDel(${d.id},'paid')">Bezahlt</button>` : ""}
+                      ${d.billing_status !== "disputed" ? `<button class="mini-btn" type="button" onclick="setDel(${d.id},'disputed')">Einspruch</button>` : ""}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("")
+          : `<span style="color:var(--subtle);font-size:0.84rem;">Noch keiner Fahrschule zugewiesen</span>`;
+
+        return `
+          <tr>
+            <td style="white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:0.78rem;">#${l.id}<br />${esc(fmtDate(l.created_at))}</td>
+            <td>
+              ${typeBadge} ${l.verified ? `<span class="badge badge-emerald">Bestätigt</span>` : `<span class="badge">Unbestätigt</span>`}<br />
+              <b>${esc(l.name || "—")}</b><br />
+              <small style="color:var(--muted);">${esc(l.email || "")}${l.phone ? " · " + esc(l.phone) : ""}</small>
+            </td>
+            <td>
+              <b>Klasse ${esc(l.license_class || "B")}</b> ${l.gear ? "(" + esc(l.gear) + ")" : ""}${l.language ? " · <small>" + esc(l.language) + "</small>" : ""}<br />
+              ${(l.application_type || l.first_aid) ? `<small style="color:var(--primary);font-weight:600;">${[l.application_type, l.first_aid ? "Erste Hilfe: " + l.first_aid : ""].filter(Boolean).map(esc).join(" · ")}</small><br />` : ""}
+              <span>${esc(l.zip || "")} ${esc(l.city || "")}${l.district ? " · " + esc(l.district) : ""}</span><br />
+              ${l.slot ? `<small style="color:var(--primary);font-weight:700;">Termin: ${esc(l.slot)}</small>` : `<small style="color:var(--subtle);">Start: ${esc(l.start_when || "—")}</small>`}
+            </td>
+            <td>${delHtml}</td>
+            <td>
+              <button class="btn btn-soft btn-sm" type="button" onclick='openRoute(${l.id}, ${JSON.stringify((l.city || l.zip || "") + " · Kl. " + (l.license_class || "B"))}, ${JSON.stringify(l.city || "")})'>Weiterleiten</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    window.setDel = async (delId, status) => {
+      let reason = "";
+      if (status === "disputed") reason = prompt("Grund für Einspruch (z. B. ungültige Rufnummer):", "Fehlerhafter Kontakt") || "Einspruch";
+      await api(`/api/admin/deliveries/${delId}`, { method: "PATCH", body: { billing_status: status, dispute_reason: reason } });
+      await Promise.all([loadOverview(), loadLeads()]);
+    };
+
+    window.openRoute = async (leadId, info, city) => {
+      state.routeLeadId = leadId;
+      state.routeSelected = new Set();
+      document.getElementById("routeLeadInfo").textContent = `Anfrage #${leadId}: ${info}`;
+      document.getElementById("routeQuery").value = city || "";
+      document.getElementById("routeModal").showModal();
+      await searchRouteSchools();
+    };
+
+    async function searchRouteSchools() {
+      const q = document.getElementById("routeQuery").value.trim();
+      const data = await api(`/api/admin/schools?q=${encodeURIComponent(q)}&limit=30&offset=0`);
+      const box = document.getElementById("routeCandidates");
+      if (!data.schools.length) {
+        box.innerHTML = `<p style="color:var(--muted);">Keine Fahrschulen gefunden.</p>`;
+        return;
+      }
+      box.innerHTML = data.schools.map((s) => `
+        <label class="also-item">
+          <div>
+            <b>${esc(s.name)}</b> <small style="color:var(--subtle);">(${esc(s.city)} · ${esc(s.bl)})</small><br />
+            <small style="color:var(--muted);">${s.partner ? `Partner (${s.freeUsed}/${s.freeQuotaLimit} gratis, danach ${eur(s.leadPriceEur)})` : "Basiseintrag"} · ${s.slots} Plätze</small>
+          </div>
+          <input type="checkbox" ${state.routeSelected.has(s.id) ? "checked" : ""} onchange="toggleRoutePick('${esc(s.id)}', this)" />
+        </label>
+      `).join("");
+    }
+
+    window.toggleRoutePick = (id, cb) => {
+      if (cb.checked) {
+        if (state.routeSelected.size >= 4) { cb.checked = false; return; }
+        state.routeSelected.add(id);
+      } else {
+        state.routeSelected.delete(id);
+      }
+    };
+
+    async function loadSchools() {
+      const q = document.getElementById("scSearch").value.trim();
+      const bl = document.getElementById("scBl").value;
+      const partner = document.getElementById("scPartnerOnly").checked ? "1" : "";
+      const params = new URLSearchParams({ q, bl, partner, limit: state.scLimit, offset: state.scOffset });
+      const data = await api(`/api/admin/schools?${params}`);
+      state.scTotal = data.total;
+      const start = data.total ? state.scOffset + 1 : 0;
+      const end = Math.min(state.scOffset + data.schools.length, data.total);
+      document.getElementById("scCountInfo").textContent = `Zeige ${start}–${end} von ${data.total.toLocaleString("de-DE")} Fahrschulen`;
+      document.getElementById("scPrevBtn").disabled = state.scOffset <= 0;
+      document.getElementById("scNextBtn").disabled = end >= data.total;
+
+      data.schools.forEach((s) => { state.schoolsCache[s.id] = s; });
+      const tb = document.getElementById("schoolsBody");
+      tb.innerHTML = data.schools.length ? data.schools.map((s) => `
+        <tr style="${s.hidden ? "opacity:0.5;" : ""}">
+          <td>
+            <b>${esc(s.name)}</b><br />
+            <small style="color:var(--subtle);">${esc(s.email || s.phone || s.id)}</small>
+          </td>
+          <td>${esc(s.zip)} ${esc(s.city)}${s.district ? " · " + esc(s.district) : ""} <span class="badge">${esc(s.bl)}</span></td>
+          <td>
+            ${s.businessPlan === "business_ultra"
+              ? `<span class="badge-featured">Business Ultra</span>`
+              : (s.partner ? `<span class="badge badge-emerald">Business Pro</span>` : `<span class="badge">Business Basic (0 €)</span>`)}
+            ${s.hidden ? `<span class="badge" style="background:var(--danger-soft);color:var(--danger);">Verborgen</span>` : ""}
+          </td>
+          <td><b>${s.slots}</b> <small style="color:var(--subtle);">(${s.start} Wo.)</small></td>
+          <td style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;">${s.base ? `${s.base}€ / ${s.lesson}€` : "k. A."}</td>
+          <td>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="mini-btn" type="button" onclick="editSchool('${esc(s.id)}')">Bearbeiten</button>
+              <button class="mini-btn" type="button" onclick="issueSchoolLogin('${esc(s.id)}', ${JSON.stringify(s.email || "")})">Login erstellen</button>
+              <button class="mini-btn" type="button" onclick="togglePartner('${esc(s.id)}', ${!s.partner})">${s.partner ? "Basic setzen" : "Pro aktiv"}</button>
+            </div>
+          </td>
+        </tr>
+      `).join("") : `<tr><td colspan="6" style="color:var(--muted);">Keine Treffer.</td></tr>`;
+    }
+
+    window.togglePartner = async (id, makePartner) => {
+      await api(`/api/admin/schools/${encodeURIComponent(id)}`, { method: "PATCH", body: { partner: makePartner, verified: true } });
+      await Promise.all([loadOverview(), loadSchools()]);
+    };
+
+    window.editSchool = (id) => {
+      const s = state.schoolsCache[id];
+      if (!s) return;
+      document.getElementById("scModalTitle").textContent = "Fahrschule bearbeiten";
+      document.getElementById("sfId").value = s.id;
+      document.getElementById("sfName").value = s.name || "";
+      document.getElementById("sfCity").value = s.city || "";
+      document.getElementById("sfZip").value = s.zip || "";
+      document.getElementById("sfBl").value = s.bl || "NW";
+      document.getElementById("sfDistrict").value = s.district || "";
+      document.getElementById("sfStreet").value = s.street || "";
+      document.getElementById("sfEmail").value = s.email || "";
+      document.getElementById("sfPhone").value = s.phone || "";
+      document.getElementById("sfWebsite").value = s.website || "";
+      document.getElementById("sfBase").value = s.base || 0;
+      document.getElementById("sfLesson").value = s.lesson || 0;
+      document.getElementById("sfSpecial").value = s.special || 0;
+      document.getElementById("sfSlots").value = s.slots || 0;
+      document.getElementById("sfStart").value = s.start || 2;
+      document.getElementById("sfBizPlan").value = s.businessPlan || "business_basic";
+      document.getElementById("sfComm").value = s.commissionPct ?? 8;
+      document.getElementById("sfFeatCities").value = (s.featuredCities || []).join(", ");
+      document.getElementById("sfAdBudget").value = s.adBudgetEur || 0;
+      document.getElementById("sfPartner").checked = !!s.partner;
+      document.getElementById("sfFeatured").checked = !!s.featured;
+      document.getElementById("sfVerified").checked = !!s.verified;
+      document.getElementById("sfHidden").checked = !!s.hidden;
+      document.getElementById("schoolModal").showModal();
+    };
+
+    window.confirmAdminContract = async (delId) => {
+      const val = prompt("Ausbildungswert (€) für Provisionsberechnung:", "2400");
+      if (val === null) return;
+      await api(`/api/admin/deliveries/${delId}`, {
+        method: "PATCH",
+        body: { billing_status: "contract_verified", contract_signed: true, contract_value_eur: Number(val) || 2400 }
+      });
+      await Promise.all([loadOverview(), loadLeads()]);
+    };
+
+    window.issueSchoolLogin = async (schoolId, defEmail) => {
+      const email = prompt("Login-E-Mail für diese Fahrschule:", defEmail || "");
+      if (!email) return;
+      const password = prompt("Start-Passwort festlegen:", "Partner2026!");
+      if (!password) return;
+      const plan = prompt("Business-Tarif (business_basic / business_pro / business_ultra):", "business_pro") || "business_pro";
+      const r = await api(`/api/admin/schools/${encodeURIComponent(schoolId)}/account`, {
+        method: "POST",
+        body: { email, password, businessPlan: plan }
+      });
+      alert(`Login erstellt!\nE-Mail: ${r.email}\nPasswort: ${r.tempPassword}\nPortal: /kurs-panel.html`);
+      await Promise.all([loadOverview(), loadSchools()]);
+    };
+
+    async function loadStudents() {
+      const data = await api("/api/admin/students");
+      document.getElementById("studentsBody").innerHTML = data.students.length ? data.students.map((st) => `
+        <tr>
+          <td><b>${esc(st.name)}</b><br><small style="color:var(--muted);">${esc(st.email)} · ${esc(st.phone)}</small></td>
+          <td>${esc(st.city || "—")} · Kl. ${esc(st.license_class || "B")}</td>
+          <td><span class="badge-blue">${esc(st.plan.toUpperCase())}</span> (${st.billing_months} Mon. · ${eur(st.plan_price_eur)})</td>
+          <td><small>${esc(st.assigned_advisor || "—")}</small></td>
+          <td><button class="mini-btn" type="button" onclick="replyToStudent(${st.id}, ${JSON.stringify(st.name)})">Als Berater antworten</button></td>
+        </tr>
+      `).join("") : `<tr><td colspan="5" style="color:var(--muted);">Noch keine registrierten Schüler.</td></tr>`;
+    }
+
+    window.replyToStudent = async (uid, name) => {
+      const msg = prompt(`Berater-Nachricht an ${name}:`);
+      if (!msg) return;
+      await api(`/api/admin/students/${uid}/reply`, { method: "POST", body: { message: msg } });
+      alert("Nachricht gesendet!");
+    };
+
+    async function loadServices() {
+      const data = await api("/api/admin/services");
+      document.getElementById("servicesBody").innerHTML = data.services.length ? data.services.map((sv) => `
+        <tr>
+          <td style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;">${esc(fmtDate(sv.created_at))}</td>
+          <td><b>${esc(sv.name)}</b><br><small style="color:var(--muted);">${esc(sv.email)} · ${esc(sv.phone)} · ${esc(sv.city)}</small></td>
+          <td><b>${esc(sv.service_title)}</b><br><small>${eur(sv.price_eur)}</small></td>
+          <td><small>${esc(sv.details || "—")}</small></td>
+          <td>
+            <select onchange="updateServiceStatus(${sv.id}, this.value)" style="padding:4px 8px;border:1px solid var(--line);border-radius:8px;font-size:0.8rem;">
+              ${["new", "assigned", "in_progress", "completed", "cancelled"].map((st) => `<option value="${st}" ${sv.status === st ? "selected" : ""}>${st}</option>`).join("")}
+            </select>
+          </td>
+        </tr>
+      `).join("") : `<tr><td colspan="5" style="color:var(--muted);">Keine Service Center Aufträge vorhanden.</td></tr>`;
+    }
+
+    window.updateServiceStatus = async (sid, status) => {
+      await api(`/api/admin/services/${sid}`, { method: "PATCH", body: { status } });
+      await loadOverview();
+    };
+
+    async function loadApps() {
+      const data = await api("/api/admin/applications");
+      const tb = document.getElementById("appsBody");
+      tb.innerHTML = data.applications.length ? data.applications.map((a) => `
+        <tr>
+          <td style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;">#${a.id}<br />${esc(fmtDate(a.created_at))}</td>
+          <td><span class="badge ${a.kind === "fahrschule" ? "badge-blue" : ""}">${a.kind === "fahrschule" ? "Neuer Partner" : "Platz-Update"}</span></td>
+          <td><b>${esc(a.school_name)}</b><br /><small style="color:var(--muted);">${esc(a.zip || "")} ${esc(a.city || "")}${a.district ? " · " + esc(a.district) : ""} (${esc(a.email || "")})</small></td>
+          <td><b>${a.slots} freie Plätze</b> (Start ${a.start_weeks} Wo.)<br /><small style="color:var(--subtle);">B: ${a.price_base || 0}€ Grund · ${a.price_lesson || 0}€ Std</small></td>
+          <td><span class="status-pill ${a.status === "approved" ? "st-free" : a.status === "rejected" ? "st-disp" : "st-bill"}">${esc(a.status)}</span></td>
+          <td>
+            ${a.status === "pending"
+              ? `<div style="display:flex;gap:6px;"><button class="btn btn-primary btn-sm" type="button" onclick="decideApp(${a.id},'approve')">Freischalten</button><button class="btn btn-soft btn-sm" type="button" onclick="decideApp(${a.id},'reject')">Ablehnen</button></div>`
+              : "—"}
+          </td>
+        </tr>
+      `).join("") : `<tr><td colspan="6" style="color:var(--muted);">Keine Partner- oder Platzmeldungen vorhanden.</td></tr>`;
+    }
+
+    window.decideApp = async (id, action) => {
+      await api(`/api/admin/applications/${id}/${action}`, { method: "POST" });
+      await Promise.all([loadOverview(), loadApps(), loadSchools()]);
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initBlSelects();
+      ["routeModal", "schoolModal"].forEach((id) => {
+        const dlg = document.getElementById(id);
+        if (dlg) dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+      });
+
+      document.getElementById("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("loginMsg");
+        msg.hidden = true;
+        try {
+          await api("/api/admin/login", {
+            method: "POST",
+            body: { username: document.getElementById("admUser").value, password: document.getElementById("admPass").value }
+          });
+          await showDash();
+        } catch (err) {
+          msg.className = "form-msg err";
+          msg.textContent = err.message || "Anmeldung fehlgeschlagen";
+          msg.hidden = false;
+        }
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", async () => {
+        await api("/api/admin/logout", { method: "POST" });
+        location.reload();
+      });
+
+      document.querySelectorAll(".ck-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".ck-tab").forEach((b) => b.classList.remove("on"));
+          btn.classList.add("on");
+          const tab = btn.dataset.tab;
+          ["leads", "billing", "schools", "apps", "students", "services"].forEach((t) => {
+            document.getElementById("tab-" + t).hidden = t !== tab;
+          });
+        });
+      });
+
+      document.getElementById("reloadLeadsBtn").onclick = loadLeads;
+      document.getElementById("reloadAppsBtn").onclick = loadApps;
+      document.getElementById("reloadStudentsBtn").onclick = loadStudents;
+      document.getElementById("reloadServicesBtn").onclick = loadServices;
+      document.getElementById("scFilterBtn").onclick = () => { state.scOffset = 0; loadSchools(); };
+      document.getElementById("scSearch").addEventListener("keydown", (e) => { if (e.key === "Enter") { state.scOffset = 0; loadSchools(); } });
+      document.getElementById("scPrevBtn").onclick = () => { state.scOffset = Math.max(0, state.scOffset - state.scLimit); loadSchools(); };
+      document.getElementById("scNextBtn").onclick = () => { if (state.scOffset + state.scLimit < state.scTotal) { state.scOffset += state.scLimit; loadSchools(); } };
+
+      document.getElementById("routeSearchBtn").onclick = searchRouteSchools;
+      document.getElementById("routeSubmitBtn").onclick = async () => {
+        if (!state.routeSelected.size) return;
+        await api(`/api/admin/leads/${state.routeLeadId}/route`, {
+          method: "POST",
+          body: { schoolIds: Array.from(state.routeSelected) }
+        });
+        document.getElementById("routeModal").close();
+        await Promise.all([loadOverview(), loadLeads()]);
+      };
+
+      document.getElementById("newSchoolBtn").onclick = () => {
+        document.getElementById("scModalTitle").textContent = "Neue Fahrschule anlegen";
+        document.getElementById("scForm").reset();
+        document.getElementById("sfId").value = "";
+        document.getElementById("sfBizPlan").value = "business_pro";
+        document.getElementById("sfComm").value = 8;
+        document.getElementById("sfStart").value = 2;
+        document.getElementById("sfPartner").checked = true;
+        document.getElementById("sfVerified").checked = true;
+        document.getElementById("schoolModal").showModal();
+      };
+
+      document.getElementById("scForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const id = document.getElementById("sfId").value;
+        const payload = {
+          name: document.getElementById("sfName").value.trim(),
+          city: document.getElementById("sfCity").value.trim(),
+          zip: document.getElementById("sfZip").value.trim(),
+          bl: document.getElementById("sfBl").value,
+          district: document.getElementById("sfDistrict").value.trim(),
+          street: document.getElementById("sfStreet").value.trim(),
+          email: document.getElementById("sfEmail").value.trim(),
+          phone: document.getElementById("sfPhone").value.trim(),
+          website: document.getElementById("sfWebsite").value.trim(),
+          base: Number(document.getElementById("sfBase").value || 0),
+          lesson: Number(document.getElementById("sfLesson").value || 0),
+          special: Number(document.getElementById("sfSpecial").value || 0),
+          slots: Number(document.getElementById("sfSlots").value || 0),
+          start: Number(document.getElementById("sfStart").value || 2),
+          businessPlan: document.getElementById("sfBizPlan").value,
+          commissionPct: Number(document.getElementById("sfComm").value ?? 8),
+          featuredCities: document.getElementById("sfFeatCities").value.split(",").map((x) => x.trim()).filter(Boolean),
+          adBudgetEur: Number(document.getElementById("sfAdBudget").value || 0),
+          partner: document.getElementById("sfPartner").checked,
+          featured: document.getElementById("sfFeatured").checked,
+          verified: document.getElementById("sfVerified").checked,
+          hidden: document.getElementById("sfHidden").checked
+        };
+        if (id) await api(`/api/admin/schools/${encodeURIComponent(id)}`, { method: "PATCH", body: payload });
+        else await api("/api/admin/schools", { method: "POST", body: payload });
+        document.getElementById("schoolModal").close();
+        await Promise.all([loadOverview(), loadSchools()]);
+      });
+
+      checkAuth();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <script>window.__FS_PREVIEW_DATE__="2026-12-09"</script><script src="/preview-shim.js"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kontakt — Fahrschulescope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <header id="siteHeader"></header>
+  <main>
+    <div class="page-hero">
+      <div class="container">
+        <div class="sec-kicker">Direkter Draht</div>
+        <h1>Kontakt zu Fahrschulescope</h1>
+        <p class="lead">Fragen zu einem Fahrschul-Eintrag, Korrekturen von Adressen oder Interesse am Partner-Tarif? Schreib uns direkt.</p>
+      </div>
+    </div>
+
+    <section style="padding-top:34px;">
+      <div class="container split-2" style="align-items:start;">
+        <div class="panel">
+          <h2 style="font-size:1.3rem;margin-bottom:12px;">Nachricht senden</h2>
+          <form id="contactForm" style="display:grid;gap:14px;" novalidate>
+            <input type="hidden" name="type" value="kontakt" />
+            <div class="hp" aria-hidden="true"><label>Website<input name="website_hp" tabindex="-1" autocomplete="off" /></label></div>
+            <div class="field"><label for="cName">Ihr Name *</label><input id="cName" name="name" required placeholder="Vor- und Nachname" /></div>
+            <div class="field"><label for="cMail">Ihre E-Mail *</label><input id="cMail" name="email" type="email" required placeholder="name@beispiel.de" /></div>
+            <div class="field">
+              <label for="cTopic">Thema</label>
+              <select id="cTopic" name="topic">
+                <option value="allgemein">Allgemeine Frage</option>
+                <option value="korrektur">Fahrschul-Daten korrigieren / melden</option>
+                <option value="partner">Partner-Tarif &amp; Anfragen erhalten</option>
+                <option value="einspruch">Anfrage-Einspruch (14 Tage)</option>
+                <option value="datenschutz">Datenschutz &amp; Auskunft</option>
+              </select>
+            </div>
+            <div class="field"><label for="cMsg">Ihre Nachricht *</label><textarea id="cMsg" name="message" required placeholder="Wobei können wir Ihnen helfen?"></textarea></div>
+            <label style="display:flex;gap:8px;align-items:flex-start;font-size:0.85rem;color:var(--muted);cursor:pointer;">
+              <input type="checkbox" name="privacy" required style="margin-top:4px;accent-color:var(--primary);" />
+              <span>Ich stimme zu, dass meine Angaben zur Beantwortung gemäß <a href="/datenschutz.html" style="color:var(--primary);text-decoration:underline;">Datenschutz</a> verarbeitet werden.</span>
+            </label>
+            <button class="btn btn-primary" type="submit">Nachricht absenden</button>
+            <div class="form-msg" id="contactMsg" hidden></div>
+          </form>
+        </div>
+
+        <div style="display:grid;gap:18px;">
+          <div class="panel">
+            <h2 style="font-size:1.25rem;margin-bottom:10px;">Direktwege nach Anliegen</h2>
+            <ul style="display:grid;gap:10px;color:var(--muted);font-size:0.94rem;padding-left:18px;">
+              <li><b>Allgemein &amp; Support:</b> <a href="mailto:info@fahrschulescope.de" style="color:var(--primary);">info@fahrschulescope.de</a></li>
+              <li><b>Partner-Onboarding:</b> <a href="/fahrschulen.html" style="color:var(--primary);">Eintrag beantragen</a></li>
+              <li><b>Freie Plätze aktualisieren:</b> <a href="/plaetze.html" style="color:var(--primary);">30-Sekunden-Meldung</a></li>
+              <li><b>Schüler ohne freien Platz:</b> <a href="/platz-alarm.html" style="color:var(--primary);">Platz-Alarm einrichten</a></li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h2 style="font-size:1.25rem;margin-bottom:8px;">Bearbeitungszeit</h2>
+            <p style="color:var(--muted);line-height:1.6;">Antworten und Datenkorrekturen bearbeiten wir in der Regel innerhalb eines Werktags. Einsprüche gegen abgerechnete Partner-Anfragen prüfen wir innerhalb von 48 Stunden.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="siteFooter"></footer>
+  <script src="/js/data.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("contactForm");
+      const msg = document.getElementById("contactMsg");
+      window.FS.sendForm(form, msg, "✓ Danke! Deine Nachricht ist bei uns eingegangen. Wir melden uns schnellstmöglich.");
+    });
+  </script>
+</body>
+</html>

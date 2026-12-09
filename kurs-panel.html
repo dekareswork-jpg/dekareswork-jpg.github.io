@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <script>window.__FS_PREVIEW_DATE__="2026-12-09"</script><script src="/preview-shim.js"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fahrschul-Business-Portal (Login &amp; Self-Service) — Fahrschulescope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body class="no-compare-ui">
+  <header id="siteHeader"></header>
+
+  <main>
+    <div class="page-hero">
+      <div class="container">
+        <div class="sec-kicker">Fahrschul-Business-Portal · Self-Service</div>
+        <h1>Profil selbst gestalten, Shortlist-Reports &amp; Verträge verwalten</h1>
+        <p class="lead">Loggen Sie sich ein oder übernehmen Sie Ihre bestehende Fahrschul-Seite (Business Basic, Business Pro oder Business Ultra).</p>
+      </div>
+    </div>
+
+    <!-- Guest Login + Claim View -->
+    <section id="schoolGuestView" style="padding-top:28px;">
+      <div class="container">
+        <div class="split-2">
+          <div class="panel">
+            <div class="sec-kicker">Bestehender Partner</div>
+            <h2 style="font-size:1.35rem;margin-bottom:12px;">Fahrschul-Login</h2>
+            <form id="schLoginForm" style="display:grid;gap:12px;">
+              <div class="field"><label for="schLEmail">E-Mail *</label><input id="schLEmail" type="email" required placeholder="kontakt@ihre-fahrschule.de" /></div>
+              <div class="field"><label for="schLPass">Passwort *</label><input id="schLPass" type="password" required /></div>
+              <button class="btn btn-primary" type="submit">Ins Business-Portal einloggen</button>
+              <div class="form-msg" id="schLMsg" hidden></div>
+            </form>
+            <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line-soft);display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <small style="color:var(--subtle);font-weight:700;">Demo-Partner:</small>
+              <button type="button" class="mini-btn" onclick="fillSchoolDemo('partner@rheinfahrt.de','Partner2026!')">Rheinfahrt Duisburg (Ultra)</button>
+              <button type="button" class="mini-btn" onclick="fillSchoolDemo('leverkusen@westermann.de','Partner2026!')">Westermann Leverkusen (Ultra)</button>
+            </div>
+          </div>
+
+          <div class="panel" style="border:2px solid var(--primary);">
+            <div class="sec-kicker">Profil übernehmen (Claim) oder neu anlegen</div>
+            <h2 style="font-size:1.35rem;margin-bottom:12px;">Fahrschule freischalten</h2>
+            <form id="schClaimForm" style="display:grid;gap:11px;">
+              <div class="field">
+                <label for="clSearch">Bestehende Fahrschule suchen (optional, aus 8.708 Einträgen)</label>
+                <div style="display:flex;gap:8px;">
+                  <input id="clSearch" placeholder="z. B. Leverkusen, Berlin, Name..." />
+                  <button type="button" class="btn btn-soft btn-sm" id="clFindBtn">Suchen</button>
+                </div>
+                <div id="clResults" style="display:grid;gap:6px;margin-top:6px;"></div>
+              </div>
+              <input type="hidden" id="clSchoolId" />
+              <div id="clSelectedBanner" hidden class="form-msg ok"></div>
+
+              <div class="grid-2" id="clNewFields">
+                <div class="field"><label for="clName">Fahrschul-Name *</label><input id="clName" placeholder="z. B. Fahrschule Muster" /></div>
+                <div class="field"><label for="clCity">Stadt *</label><input id="clCity" placeholder="z. B. Leverkusen" /></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label for="clContact">Ansprechpartner *</label><input id="clContact" required placeholder="Vor- und Nachname" /></div>
+                <div class="field"><label for="clEmail">Login E-Mail *</label><input id="clEmail" type="email" required placeholder="info@fahrschule.de" /></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label for="clPass">Passwort (mind. 6 Zeichen) *</label><input id="clPass" type="password" minlength="6" required /></div>
+                <div class="field">
+                  <label for="clPlan">Business-Tarif *</label>
+                  <select id="clPlan">
+                    <option value="business_pro">Business Pro (49 € / Mon. · Self-Service + Reports)</option>
+                    <option value="business_ultra">Business Ultra (99 € / Mon. · Top-Platzierung)</option>
+                    <option value="business_basic">Business Basic (0 € · Nur Basis-Kontakt)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="clMonths">Laufzeit</label>
+                  <select id="clMonths">
+                    <option value="1">1 Monat</option>
+                    <option value="2">2 Monate</option>
+                    <option value="3">3 Monate (Sparpreis)</option>
+                  </select>
+                </div>
+                <div class="field"><label for="clInvite">Einladungscode (falls vom Cockpit erhalten)</label><input id="clInvite" placeholder="Optional" /></div>
+              </div>
+              <button class="btn btn-coral" type="submit">Profil übernehmen &amp; direkt starten &rarr;</button>
+              <div class="form-msg" id="clMsg" hidden></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authenticated Business Portal -->
+    <section id="schoolPortalView" hidden style="padding-top:24px;">
+      <div class="container">
+        <div class="panel" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+          <div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <span class="badge-ultra" id="spPlanBadge">BUSINESS PRO</span>
+              <span class="badge" id="spFeaturedBadge" hidden style="background:#FFF7ED;color:#C2410C;">&#9733; Top-Platzierung aktiv</span>
+              <span class="tag" id="spCommBadge">8 % Vertragsprovision</span>
+            </div>
+            <h2 id="spSchoolTitle" style="font-size:1.5rem;margin-top:6px;">Fahrschule</h2>
+            <p id="spSchoolSub" style="font-size:0.88rem;color:var(--muted);"></p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-soft btn-sm" id="spPublicLink" href="/kurs.html" target="_blank">Öffentliches Profil ansehen &rarr;</a>
+            <button class="btn btn-coral btn-sm" type="button" id="spLogoutBtn">Abmelden</button>
+          </div>
+        </div>
+
+        <div class="portal-tabs" role="tablist">
+          <button type="button" class="portal-tab on" data-stab="reports">Monats-Reports &amp; Shortlist</button>
+          <button type="button" class="portal-tab" data-stab="editor">Profil &amp; „Selbst verkaufen“</button>
+          <button type="button" class="portal-tab" data-stab="leads">Anfragen &amp; Verträge</button>
+          <button type="button" class="portal-tab" data-stab="code95">Code 95 Termine</button>
+          <button type="button" class="portal-tab" data-stab="plan">Tarif &amp; Stadt-Werbung</button>
+        </div>
+
+        <!-- Tab 1: Monthly Statistical Reports -->
+        <div id="stab-reports" style="display:grid;gap:18px;">
+          <div class="kpi-grid-4" id="spKpiGrid"></div>
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+              <div>
+                <div class="sec-kicker" style="margin:0;">Statistische Auswertung · 3er-Shortlist &amp; Suche</div>
+                <h3 style="font-size:1.2rem;">Wie oft wurde Ihre Fahrschule auf Platz 1, 2 oder 3 gezeigt?</h3>
+              </div>
+              <button type="button" class="btn btn-soft btn-sm" onclick="window.print()">Monats-Report drucken</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Metrik</th>
+                    <th>Letzte 30 Tage</th>
+                    <th>Gesamt</th>
+                  </tr>
+                </thead>
+                <tbody id="spReportBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Self-Service Rich Profile Editor -->
+        <div id="stab-editor" class="panel" hidden style="display:grid;gap:16px;">
+          <div id="basicLockWarn" hidden class="form-msg" style="background:var(--coral-soft);color:#9A3412;border:1px solid #FDBA74;">
+            Ihr Tarif ist aktuell Business Basic. Nur Name &amp; Kontaktdaten sind sichtbar. Wechseln Sie im Tab „Tarif &amp; Stadt-Werbung“ auf Business Pro oder Business Ultra, um Preise, Galerie, Video, Fahrlehrer &amp; Aktionen selbst zu pflegen.
+          </div>
+
+          <form id="spEditorForm" style="display:grid;gap:18px;">
+            <div>
+              <div class="sec-kicker">1 · Basis, Kontakt &amp; Vorstellung</div>
+              <div class="grid-3">
+                <div class="field"><label>Name der Fahrschule</label><input id="edName" required /></div>
+                <div class="field"><label>Telefon</label><input id="edPhone" /></div>
+                <div class="field"><label>Webseite</label><input id="edWebsite" /></div>
+              </div>
+              <div class="grid-3" style="margin-top:10px;">
+                <div class="field"><label>Straße &amp; Nr.</label><input id="edStreet" /></div>
+                <div class="field"><label>PLZ</label><input id="edZip" /></div>
+                <div class="field"><label>Stadt</label><input id="edCity" /></div>
+              </div>
+              <div class="grid-2" style="margin-top:10px;">
+                <div class="field"><label>Bürozeiten / Theorie</label><input id="edHours" placeholder="Mo–Fr 10:00–19:00 Uhr" /></div>
+                <div class="field"><label>Ratenzahlung / Finanzierung</label><input id="edInstallment" placeholder="z. B. 0%-Ratenzahlung in 6 Raten" /></div>
+              </div>
+              <div class="field" style="margin-top:10px;"><label>Vorstellungstext („Warum wir?“)</label><textarea id="edAbout" rows="3"></textarea></div>
+            </div>
+
+            <div>
+              <div class="sec-kicker">2 · Preise, Plätze &amp; Starttermine</div>
+              <div class="grid-4">
+                <div class="field"><label>Grundgebühr (€)</label><input id="edBase" type="number" min="0" /></div>
+                <div class="field"><label>Fahrstunde 45 Min. (€)</label><input id="edLesson" type="number" min="0" /></div>
+                <div class="field"><label>Sonderfahrt (€)</label><input id="edSpecial" type="number" min="0" /></div>
+                <div class="field"><label>Freie Plätze jetzt</label><input id="edSlots" type="number" min="0" /></div>
+              </div>
+              <div class="grid-4" style="margin-top:10px;">
+                <div class="field"><label>Vorst. Theorie (€)</label><input id="edTheory" type="number" min="0" /></div>
+                <div class="field"><label>Vorst. Praxis (€)</label><input id="edPractice" type="number" min="0" /></div>
+                <div class="field"><label>Start (Wochen)</label><input id="edStart" type="number" min="0" /></div>
+                <div class="field"><label>Anzahl Fahrlehrer</label><input id="edTeachers" type="number" min="1" /></div>
+              </div>
+              <div class="grid-2" style="margin-top:10px;">
+                <div class="field"><label>Pakete / Vorteile</label><input id="edPackages" placeholder="z. B. Studentenrabatt 10 %" /></div>
+                <div class="field"><label>Preise weiterer Klassen</label><input id="edOther" placeholder="z. B. A2 Paket 1.490 €" /></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="sec-kicker">3 · Klassen, Sprachen &amp; Besonderheiten</div>
+              <div class="checkgrid" id="edClasses"></div>
+              <div class="checkgrid" id="edLangs" style="margin-top:10px;"></div>
+              <div style="margin-top:10px;display:flex;gap:14px;flex-wrap:wrap;">
+                <label class="check-pill"><input type="checkbox" id="edFemaleInstr" /> Fahrlehrerin im Team</label>
+                <label class="check-pill"><input type="checkbox" id="edAuto" /> Automatik / B197</label>
+              </div>
+              <div class="grid-2" style="margin-top:10px;">
+                <div class="field"><label>Freie Infotermine (kommagetrennt YYYY-MM-DD HH:MM)</label><input id="edTermine" placeholder="2026-12-12 10:00, 2026-12-14 16:00" /></div>
+                <div class="field"><label>Vorstellungsvideo URL (YouTube / Vimeo)</label><input id="edVideo" placeholder="https://..." /></div>
+              </div>
+              <div class="field" style="margin-top:10px;"><label>Fotogalerie URLs (kommagetrennt)</label><input id="edGallery" placeholder="/img/hero-car-bg.jpg" /></div>
+            </div>
+
+            <div>
+              <div class="sec-kicker">4 · Filialen, Fahrlehrer, Aktionen &amp; Intensivkurse</div>
+              <div class="grid-2">
+                <div class="panel" style="padding:14px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <b>Filialen</b>
+                    <button type="button" class="mini-btn" onclick="addBranchRow()">+ Filiale</button>
+                  </div>
+                  <div id="branchesBox" style="display:grid;gap:8px;"></div>
+                </div>
+                <div class="panel" style="padding:14px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <b>Fahrlehrer-Team</b>
+                    <button type="button" class="mini-btn" onclick="addInstrRow()">+ Fahrlehrer/in</button>
+                  </div>
+                  <div id="instrBox" style="display:grid;gap:8px;"></div>
+                </div>
+              </div>
+              <div class="grid-2" style="margin-top:12px;">
+                <div class="panel" style="padding:14px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <b>Aktionen &amp; Rabatte</b>
+                    <button type="button" class="mini-btn" onclick="addCampRow()">+ Aktion</button>
+                  </div>
+                  <div id="campBox" style="display:grid;gap:8px;"></div>
+                </div>
+                <div class="panel" style="padding:14px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <b>Intensivkurse / Schnellkurse</b>
+                    <button type="button" class="mini-btn" onclick="addIntensiveRow()">+ Intensivkurs</button>
+                  </div>
+                  <div id="intensiveBox" style="display:grid;gap:8px;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <button class="btn btn-coral" type="submit" id="edSaveBtn">Alle Profildaten speichern &amp; veröffentlichen</button>
+              <div class="form-msg" id="edMsg" hidden></div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 3: Leads & Contracts -->
+        <div id="stab-leads" class="panel" hidden style="display:grid;gap:14px;">
+          <div>
+            <div class="sec-kicker">Weiterleitungen &amp; Vertragsprovision</div>
+            <h3 style="font-size:1.2rem;">Eingegangene Schüler-Anfragen &amp; Vertragsabschluss melden</h3>
+            <p style="font-size:0.86rem;color:var(--muted);">Wenn ein vermittelter Fahrschüler einen Ausbildungsvertrag unterschreibt, bestätigen Sie dies hier mit einem Klick.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Datum &amp; Code</th>
+                  <th>Schüler &amp; Wunsch</th>
+                  <th>Shortlist-Rang</th>
+                  <th>Vertragsstatus</th>
+                  <th>Aktion</th>
+                </tr>
+              </thead>
+              <tbody id="spLeadsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 4: Code 95 Publishing -->
+        <div id="stab-code95" class="panel" hidden style="display:grid;gap:16px;">
+          <div>
+            <div class="sec-kicker">Berufskraftfahrer-Qualifikation</div>
+            <h3 style="font-size:1.2rem;">Code 95 Kurs- oder Prüfungstermin veröffentlichen</h3>
+          </div>
+          <form id="spCode95Form" style="display:grid;gap:10px;">
+            <div class="grid-3">
+              <div class="field"><label>Kurstitel *</label><input id="c95Title" required placeholder="z. B. Code 95 Module 1–5 Wochenkurs" /></div>
+              <div class="field">
+                <label>Kategorie</label>
+                <select id="c95Cat">
+                  <option>Weiterbildung (5 Module)</option>
+                  <option>Grundqualifikation</option>
+                  <option>IHK Prüfung</option>
+                  <option>C/CE + Code 95 Paket</option>
+                  <option>D/DE Bus + Code 95</option>
+                </select>
+              </div>
+              <div class="field"><label>Nächster Starttermin</label><input id="c95Date" type="date" /></div>
+            </div>
+            <div class="grid-3">
+              <div class="field"><label>Preis (€)</label><input id="c95Price" type="number" min="0" value="420" /></div>
+              <div class="field"><label>Freie Plätze</label><input id="c95Seats" type="number" min="1" value="6" /></div>
+              <div class="field"><label>Sprachen (kommagetrennt)</label><input id="c95Langs" value="Deutsch, Türkisch" /></div>
+            </div>
+            <div class="field"><label>Kurzbeschreibung</label><input id="c95Desc" placeholder="z. B. IHK-anerkannt, Bildungsgutschein möglich" /></div>
+            <div><button class="btn btn-primary btn-sm" type="submit">Code 95 Angebot veröffentlichen</button></div>
+            <div class="form-msg" id="c95Msg" hidden></div>
+          </form>
+          <div id="spCode95List" style="display:grid;gap:8px;"></div>
+        </div>
+
+        <!-- Tab 5: Business Plan & Featured City Boost -->
+        <div id="stab-plan" hidden style="display:grid;gap:18px;">
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+              <div>
+                <div class="sec-kicker" style="margin:0;">Business-Paket &amp; Sichtbarkeit</div>
+                <h3 style="font-size:1.2rem;">Business Basic / Business Pro / Business Ultra</h3>
+              </div>
+              <div class="duration-switch" id="spDurSwitch">
+                <button type="button" class="dur-btn on" data-m="1">1 Monat</button>
+                <button type="button" class="dur-btn" data-m="2">2 Monate</button>
+                <button type="button" class="dur-btn" data-m="3">3 Monate</button>
+              </div>
+            </div>
+            <div class="pricing-grid-3" id="spPlansGrid"></div>
+          </div>
+
+          <div class="panel">
+            <div class="sec-kicker">Business Ultra · Stadt-Hervorhebung &amp; Werbung</div>
+            <h3 style="font-size:1.15rem;margin-bottom:8px;">Wunschstädte für Top-Platzierung festlegen</h3>
+            <p style="font-size:0.86rem;color:var(--muted);margin-bottom:12px;">Beispiel: Tragen Sie „Leverkusen“ ein, um bei Suchanfragen in Leverkusen als empfohlene Fahrschule ganz oben zu erscheinen.</p>
+            <form id="spFeatForm" style="display:grid;gap:10px;">
+              <div class="grid-2">
+                <div class="field"><label>Hervorgehobene Städte (kommagetrennt)</label><input id="spFeatCities" placeholder="z. B. Leverkusen, Köln" /></div>
+                <div class="field"><label>Zusätzliches monatliches Werbebudget (€)</label><input id="spAdBudget" type="number" min="0" value="0" /></div>
+              </div>
+              <div><button class="btn btn-coral btn-sm" type="submit">Stadt-Platzierung &amp; Werbung speichern</button></div>
+              <div class="form-msg" id="spFeatMsg" hidden></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const { DATA, esc, eur, showMsg } = window.FS;
+      const plansData = await fetch("/api/plans").then((r) => r.json()).catch(() => ({ business: [] }));
+      const bizPlans = plansData.business || [];
+      let spMonths = 1;
+      let portalData = null;
+
+      const qp = new URLSearchParams(location.search);
+      if (qp.get("plan") && ["business_basic", "business_pro", "business_ultra"].includes(qp.get("plan"))) {
+        document.getElementById("clPlan").value = qp.get("plan");
+      }
+
+      window.fillSchoolDemo = (email, pass) => {
+        document.getElementById("schLEmail").value = email;
+        document.getElementById("schLPass").value = pass;
+      };
+
+      async function pickClaimSchool(id, name, city) {
+        document.getElementById("clSchoolId").value = id;
+        document.getElementById("clNewFields").hidden = true;
+        const b = document.getElementById("clSelectedBanner");
+        b.innerHTML = `✓ Ausgewählt: <b>${esc(name)}</b> (${esc(city)}) <button type="button" class="mini-btn" style="margin-left:8px;" onclick="clearClaimSchool()">Ändern</button>`;
+        b.hidden = false;
+        document.getElementById("clResults").innerHTML = "";
+      }
+      window.pickClaimSchool = pickClaimSchool;
+      window.clearClaimSchool = () => {
+        document.getElementById("clSchoolId").value = "";
+        document.getElementById("clSelectedBanner").hidden = true;
+        document.getElementById("clNewFields").hidden = false;
+      };
+
+      if (qp.get("claim")) {
+        const res = await fetch("/api/schools/" + encodeURIComponent(qp.get("claim"))).then((r) => r.json()).catch(() => ({}));
+        if (res.ok && res.school) pickClaimSchool(res.school.id, res.school.name, res.school.city);
+      }
+
+      document.getElementById("clFindBtn").addEventListener("click", async () => {
+        const q = document.getElementById("clSearch").value.trim();
+        if (!q) return;
+        const res = await fetch(`/api/schools?stadt=${encodeURIComponent(q)}&limit=8&track=0`).then((r) => r.json()).catch(() => ({ schools: [] }));
+        const box = document.getElementById("clResults");
+        box.innerHTML = (res.schools || []).slice(0, 5).map((s) => `
+          <button type="button" class="also-item" style="text-align:left;cursor:pointer;" onclick='pickClaimSchool(${JSON.stringify(s.id)}, ${JSON.stringify(s.name)}, ${JSON.stringify(s.city)})'>
+            <span><b>${esc(s.name)}</b> <small style="color:var(--subtle);">(${esc(s.zip)} ${esc(s.city)})</small></span>
+            <span class="badge">Übernehmen</span>
+          </button>
+        `).join("") || `<small style="color:var(--muted);">Keine passende Fahrschule gefunden — legen Sie sie unten neu an.</small>`;
+      });
+
+      const branchesState = [];
+      const instrState = [];
+      const campState = [];
+      const intensiveState = [];
+
+      function renderDynamicLists() {
+        document.getElementById("branchesBox").innerHTML = branchesState.map((b, i) => `
+          <div style="display:grid;gap:5px;padding:8px;border:1px solid var(--line-soft);border-radius:10px;">
+            <div style="display:flex;gap:6px;"><input placeholder="Filialname" value="${esc(b.name || "")}" onchange="updBranch(${i},'name',this.value)" style="flex:1;padding:6px;border:1px solid var(--line);border-radius:7px;"><button type="button" class="mini-btn" onclick="delBranch(${i})">&times;</button></div>
+            <div class="grid-3"><input placeholder="Straße" value="${esc(b.street || "")}" onchange="updBranch(${i},'street',this.value)" style="padding:6px;border:1px solid var(--line);border-radius:7px;"><input placeholder="PLZ" value="${esc(b.zip || "")}" onchange="updBranch(${i},'zip',this.value)" style="padding:6px;border:1px solid var(--line);border-radius:7px;"><input placeholder="Stadt" value="${esc(b.city || "")}" onchange="updBranch(${i},'city',this.value)" style="padding:6px;border:1px solid var(--line);border-radius:7px;"></div>
+          </div>
+        `).join("") || `<small style="color:var(--subtle);">Noch keine weiteren Filialen.</small>`;
+
+        document.getElementById("instrBox").innerHTML = instrState.map((ins, i) => `
+          <div style="display:grid;gap:5px;padding:8px;border:1px solid var(--line-soft);border-radius:10px;">
+            <div style="display:flex;gap:6px;align-items:center;"><input placeholder="Name" value="${esc(ins.name || "")}" onchange="updInstr(${i},'name',this.value)" style="flex:1;padding:6px;border:1px solid var(--line);border-radius:7px;"><label style="font-size:0.78rem;display:flex;gap:4px;"><input type="checkbox" ${ins.female ? "checked" : ""} onchange="updInstr(${i},'female',this.checked)"> Fahrlehrerin</label><button type="button" class="mini-btn" onclick="delInstr(${i})">&times;</button></div>
+            <input placeholder="Sprachen z. B. Deutsch, Türkisch" value="${esc((ins.langs || []).join(", "))}" onchange="updInstr(${i},'langs',this.value.split(',').map(x=>x.trim()).filter(Boolean))" style="padding:6px;border:1px solid var(--line);border-radius:7px;">
+          </div>
+        `).join("") || `<small style="color:var(--subtle);">Noch keine Fahrlehrer eingetragen.</small>`;
+
+        document.getElementById("campBox").innerHTML = campState.map((c, i) => `
+          <div style="display:grid;gap:5px;padding:8px;border:1px solid var(--line-soft);border-radius:10px;">
+            <div style="display:flex;gap:6px;"><input placeholder="Aktionstitel" value="${esc(c.title || "")}" onchange="updCamp(${i},'title',this.value)" style="flex:1;padding:6px;border:1px solid var(--line);border-radius:7px;"><input placeholder="Badge z. B. -100 €" value="${esc(c.badge || "")}" onchange="updCamp(${i},'badge',this.value)" style="width:90px;padding:6px;border:1px solid var(--line);border-radius:7px;"><button type="button" class="mini-btn" onclick="delCamp(${i})">&times;</button></div>
+          </div>
+        `).join("") || `<small style="color:var(--subtle);">Keine Aktionen aktiv.</small>`;
+
+        document.getElementById("intensiveBox").innerHTML = intensiveState.map((ic, i) => `
+          <div style="display:grid;gap:5px;padding:8px;border:1px solid var(--line-soft);border-radius:10px;">
+            <div style="display:flex;gap:6px;"><input placeholder="Intensivkurs Titel" value="${esc(ic.title || "")}" onchange="updIntensive(${i},'title',this.value)" style="flex:1;padding:6px;border:1px solid var(--line);border-radius:7px;"><button type="button" class="mini-btn" onclick="delIntensive(${i})">&times;</button></div>
+            <div class="grid-3"><input placeholder="Start YYYY-MM-DD" value="${esc(ic.start_date || "")}" onchange="updIntensive(${i},'start_date',this.value)" style="padding:6px;border:1px solid var(--line);border-radius:7px;"><input placeholder="Dauer" value="${esc(ic.duration || "")}" onchange="updIntensive(${i},'duration',this.value)" style="padding:6px;border:1px solid var(--line);border-radius:7px;"><input type="number" placeholder="Preis €" value="${esc(ic.price_eur || "")}" onchange="updIntensive(${i},'price_eur',Number(this.value))" style="padding:6px;border:1px solid var(--line);border-radius:7px;"></div>
+          </div>
+        `).join("") || `<small style="color:var(--subtle);">Keine Intensivkurse eingetragen.</small>`;
+      }
+      window.addBranchRow = () => { branchesState.push({ name: "", street: "", zip: "", city: "" }); renderDynamicLists(); };
+      window.updBranch = (i, k, v) => { branchesState[i][k] = v; };
+      window.delBranch = (i) => { branchesState.splice(i, 1); renderDynamicLists(); };
+      window.addInstrRow = () => { instrState.push({ name: "", langs: ["Deutsch"], female: false }); renderDynamicLists(); };
+      window.updInstr = (i, k, v) => { instrState[i][k] = v; };
+      window.delInstr = (i) => { instrState.splice(i, 1); renderDynamicLists(); };
+      window.addCampRow = () => { campState.push({ title: "", badge: "Aktion" }); renderDynamicLists(); };
+      window.updCamp = (i, k, v) => { campState[i][k] = v; };
+      window.delCamp = (i) => { campState.splice(i, 1); renderDynamicLists(); };
+      window.addIntensiveRow = () => { intensiveState.push({ title: "", start_date: "", duration: "14 Tage", price_eur: 2400, seats: 4 }); renderDynamicLists(); };
+      window.updIntensive = (i, k, v) => { intensiveState[i][k] = v; };
+      window.delIntensive = (i) => { intensiveState.splice(i, 1); renderDynamicLists(); };
+
+      function renderSchoolPortal(data) {
+        portalData = data;
+        const s = data.school;
+        const st = data.stats;
+        document.getElementById("schoolGuestView").hidden = true;
+        document.getElementById("schoolPortalView").hidden = false;
+
+        document.getElementById("spPlanBadge").textContent = String(s.businessPlan || "business_basic").replace("_", " ").toUpperCase();
+        document.getElementById("spFeaturedBadge").hidden = !s.featured;
+        document.getElementById("spCommBadge").textContent = `${s.commissionPct} % Vertragsprovision`;
+        document.getElementById("spSchoolTitle").textContent = s.name;
+        document.getElementById("spSchoolSub").textContent = `${s.zip} ${s.city} · Angemeldet als ${data.account.email}`;
+        document.getElementById("spPublicLink").href = `/kurs.html?id=${encodeURIComponent(s.id)}`;
+
+        document.getElementById("spKpiGrid").innerHTML = `
+          <div class="kpi-tile"><small>Shortlist Platz 1 (30T)</small><strong>${st.monthRank1Impressions}</strong><span>Gesamt: ${st.rank1Impressions}</span></div>
+          <div class="kpi-tile"><small>Shortlist Gesamt (Platz 1–3)</small><strong>${st.totalShortlistImpressions}</strong><span>Profilaufrufe: ${st.profileViews}</span></div>
+          <div class="kpi-tile"><small>Weitergeleitete Schüler</small><strong>${st.totalReferrals}</strong><span>Letzte 30 Tage: ${st.monthReferrals}</span></div>
+          <div class="kpi-tile"><small>Unterschriebene Verträge</small><strong>${st.contractsSigned}</strong><span>Conversion: ${st.conversionPct} % · Provision: ${eur(st.totalCommissionEur)}</span></div>
+        `;
+
+        document.getElementById("spReportBody").innerHTML = `
+          <tr><td><b>Shortlist Platz 1 (Top-Empfehlung in der 3er-Liste)</b></td><td><b>${st.monthRank1Impressions}</b></td><td>${st.rank1Impressions}</td></tr>
+          <tr><td><b>Shortlist Platz 2</b></td><td><b>${st.monthRank2Impressions}</b></td><td>${st.rank2Impressions}</td></tr>
+          <tr><td><b>Shortlist Platz 3</b></td><td><b>${st.monthRank3Impressions}</b></td><td>${st.rank3Impressions}</td></tr>
+          <tr><td><b>Profilaufrufe Ihrer Seite</b></td><td><b>${st.monthProfileViews}</b></td><td>${st.profileViews}</td></tr>
+          <tr><td><b>Direkte Schüler-Weiterleitungen</b></td><td><b>${st.monthReferrals}</b></td><td>${st.totalReferrals}</td></tr>
+          <tr><td><b>Abgeschlossene Ausbildungsverträge</b></td><td>—</td><td><b>${st.contractsSigned}</b> (Umsatzwert: ${eur(st.totalContractValueEur)})</td></tr>
+        `;
+
+        const isBasic = s.businessPlan === "business_basic";
+        document.getElementById("basicLockWarn").hidden = !isBasic;
+        document.getElementById("edSaveBtn").disabled = isBasic;
+
+        document.getElementById("edName").value = s.name || "";
+        document.getElementById("edPhone").value = s.phone || "";
+        document.getElementById("edWebsite").value = s.website || "";
+        document.getElementById("edStreet").value = s.street || "";
+        document.getElementById("edZip").value = s.zip || "";
+        document.getElementById("edCity").value = s.city || "";
+        document.getElementById("edHours").value = s.hours || "";
+        document.getElementById("edInstallment").value = s.profile?.installment_info || "";
+        document.getElementById("edAbout").value = s.about || "";
+        document.getElementById("edBase").value = s.base || 0;
+        document.getElementById("edLesson").value = s.lesson || 0;
+        document.getElementById("edSpecial").value = s.special || 0;
+        document.getElementById("edSlots").value = s.slots || 0;
+        document.getElementById("edTheory").value = s.theoryExam || 0;
+        document.getElementById("edPractice").value = s.practiceExam || 0;
+        document.getElementById("edStart").value = s.start || 2;
+        document.getElementById("edTeachers").value = s.teachers || 1;
+        document.getElementById("edPackages").value = s.pricePackages || "";
+        document.getElementById("edOther").value = s.priceOther || "";
+        document.getElementById("edFemaleInstr").checked = Boolean(s.profile?.has_female_instructor);
+        document.getElementById("edAuto").checked = Boolean(s.automatic);
+        document.getElementById("edTermine").value = (s.termine || []).join(", ");
+        document.getElementById("edVideo").value = s.profile?.video_url || "";
+        document.getElementById("edGallery").value = (s.profile?.gallery_urls || []).join(", ");
+
+        const clsSet = new Set(s.classes || []);
+        document.getElementById("edClasses").innerHTML = DATA.classes.map((c) =>
+          `<label class="check-pill"><input type="checkbox" name="edCls" value="${esc(c.id)}" ${clsSet.has(c.id) ? "checked" : ""} /> ${esc(c.name)}</label>`
+        ).join("");
+        const langSet = new Set(s.languages || ["Deutsch"]);
+        document.getElementById("edLangs").innerHTML = DATA.languages.map((l) =>
+          `<label class="check-pill"><input type="checkbox" name="edLng" value="${esc(l)}" ${langSet.has(l) ? "checked" : ""} /> ${esc(l)}</label>`
+        ).join("");
+
+        branchesState.splice(0, branchesState.length, ...(s.profile?.branches || []));
+        instrState.splice(0, instrState.length, ...(s.profile?.instructors || []));
+        campState.splice(0, campState.length, ...(s.profile?.campaigns || []));
+        intensiveState.splice(0, intensiveState.length, ...(s.profile?.intensive_courses || []));
+        renderDynamicLists();
+
+        const lb = document.getElementById("spLeadsBody");
+        lb.innerHTML = (data.leads || []).length ? data.leads.map((l) => `
+          <tr>
+            <td style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;">${esc(String(l.createdAt).slice(0, 10))}<br><span class="ref-code-pill">${esc(l.refCode || "—")}</span></td>
+            <td><b>${esc(l.name)}</b><br><small style="color:var(--muted);">${esc(l.email)} · ${esc(l.phone)} · Kl. ${esc(l.licenseClass)} (${esc(l.language)})</small></td>
+            <td><b>#${l.shortlistRank || 1}</b></td>
+            <td>${l.contractSigned ? `<span class="badge-partner">&#10003; ${esc(l.contractStatus)} (${eur(l.contractValueEur)} / Prov: ${eur(l.commissionEur)})</span>` : `<span class="badge">Offen</span>`}</td>
+            <td>
+              ${l.contractSigned
+                ? `<small style="color:var(--emerald);">Vertrag erfasst</small>`
+                : `<button type="button" class="btn btn-coral btn-sm" onclick="reportContract(${l.deliveryId})">Vertrag abgeschlossen</button>`}
+            </td>
+          </tr>
+        `).join("") : `<tr><td colspan="5" style="color:var(--muted);">Noch keine Anfragen eingegangen.</td></tr>`;
+
+        document.getElementById("spCode95List").innerHTML = (data.code95 || []).map((c) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border:1px solid var(--line-soft);border-radius:12px;">
+            <div><b>${esc(c.title)}</b> <span class="badge">${esc(c.category)}</span><br><small style="color:var(--muted);">Start: ${esc(c.next_date || "Flexibel")} · ${c.seats} Plätze</small></div>
+            <b>${eur(c.price_eur)}</b>
+          </div>
+        `).join("") || `<small style="color:var(--muted);">Noch keine eigenen Code 95 Angebote veröffentlicht.</small>`;
+
+        document.getElementById("spFeatCities").value = (s.featuredCities || []).join(", ");
+        document.getElementById("spAdBudget").value = s.adBudgetEur || 0;
+
+        document.getElementById("spPlansGrid").innerHTML = bizPlans.map((p) => {
+          const isCur = p.code === s.businessPlan;
+          return `
+            <div class="plan-card ${p.code === "business_pro" ? "is-popular" : (p.code === "business_ultra" ? "is-ultra" : "")}">
+              <div>
+                <div class="sec-kicker" style="margin:0;">${esc(p.badge)}</div>
+                <h4 style="font-size:1.25rem;margin-top:4px;${p.code === "business_ultra" ? "color:#fff;" : ""}">${esc(p.name)}</h4>
+                <div class="plan-price" style="margin:8px 0;${p.code === "business_ultra" ? "color:#fff;" : ""}">${p.durations[spMonths]} € <small>/ ${spMonths} Mon.</small></div>
+                <ul class="plan-list">${p.features.map((f) => `<li>&#10003; ${esc(f)}</li>`).join("")}</ul>
+              </div>
+              <button type="button" class="btn ${isCur ? "btn-soft" : "btn-coral"} btn-sm" onclick="switchBizPlan('${p.code}')">
+                ${isCur ? "Aktiver Tarif" : `Auf ${esc(p.name)} wechseln`}
+              </button>
+            </div>`;
+        }).join("");
+      }
+
+      window.reportContract = async (deliveryId) => {
+        const valStr = prompt("Wie hoch ist der vereinbarte Ausbildungswert ca. (in €)?", "2400");
+        if (valStr === null) return;
+        const r = await fetch("/api/school/contracts", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ deliveryId, contractValueEur: Number(valStr) || 2400 })
+        }).then((x) => x.json());
+        if (r.ok) {
+          const fresh = await fetch("/api/school/me").then((x) => x.json());
+          if (fresh.ok) renderSchoolPortal(fresh);
+        }
+      };
+
+      window.switchBizPlan = async (planCode) => {
+        const r = await fetch("/api/school/plan", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            businessPlan: planCode,
+            months: spMonths,
+            featuredCities: document.getElementById("spFeatCities").value.split(",").map((x) => x.trim()).filter(Boolean),
+            adBudgetEur: Number(document.getElementById("spAdBudget").value || 0)
+          })
+        }).then((x) => x.json());
+        if (r.ok) {
+          const fresh = await fetch("/api/school/me").then((x) => x.json());
+          if (fresh.ok) renderSchoolPortal(fresh);
+        }
+      };
+
+      document.querySelectorAll("#spDurSwitch .dur-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          spMonths = Number(b.dataset.m || 1);
+          document.querySelectorAll("#spDurSwitch .dur-btn").forEach((x) => x.classList.toggle("on", x === b));
+          if (portalData) renderSchoolPortal(portalData);
+        });
+      });
+
+      document.querySelectorAll(".portal-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".portal-tab").forEach((b) => b.classList.remove("on"));
+          btn.classList.add("on");
+          ["reports", "editor", "leads", "code95", "plan"].forEach((t) => {
+            document.getElementById("stab-" + t).hidden = t !== btn.dataset.stab;
+          });
+        });
+      });
+
+      document.getElementById("schLoginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("schLMsg");
+        msg.hidden = true;
+        const r = await fetch("/api/school/login", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: document.getElementById("schLEmail").value, password: document.getElementById("schLPass").value })
+        }).then((x) => x.json());
+        if (r.ok) {
+          const fresh = await fetch("/api/school/me").then((x) => x.json());
+          if (fresh.ok) renderSchoolPortal(fresh);
+        } else showMsg(msg, "err", r.error || "Anmeldung fehlgeschlagen.");
+      });
+
+      document.getElementById("schClaimForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("clMsg");
+        msg.hidden = true;
+        const r = await fetch("/api/school/register-claim", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            schoolId: document.getElementById("clSchoolId").value,
+            schoolName: document.getElementById("clName").value,
+            city: document.getElementById("clCity").value,
+            contactName: document.getElementById("clContact").value,
+            email: document.getElementById("clEmail").value,
+            password: document.getElementById("clPass").value,
+            businessPlan: document.getElementById("clPlan").value,
+            months: Number(document.getElementById("clMonths").value || 1),
+            inviteToken: document.getElementById("clInvite").value.trim()
+          })
+        }).then((x) => x.json());
+        if (r.ok) {
+          const fresh = await fetch("/api/school/me").then((x) => x.json());
+          if (fresh.ok) renderSchoolPortal(fresh);
+        } else showMsg(msg, "err", r.error || "Übernahme fehlgeschlagen.");
+      });
+
+      document.getElementById("spLogoutBtn").addEventListener("click", async () => {
+        await fetch("/api/school/logout", { method: "POST" });
+        location.reload();
+      });
+
+      document.getElementById("spEditorForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("edMsg");
+        msg.hidden = true;
+        const classes = [...document.querySelectorAll('input[name="edCls"]:checked')].map((x) => x.value);
+        const languages = [...document.querySelectorAll('input[name="edLng"]:checked')].map((x) => x.value);
+        const r = await fetch("/api/school/profile", {
+          method: "PATCH", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: document.getElementById("edName").value,
+            phone: document.getElementById("edPhone").value,
+            website: document.getElementById("edWebsite").value,
+            street: document.getElementById("edStreet").value,
+            zip: document.getElementById("edZip").value,
+            city: document.getElementById("edCity").value,
+            hours: document.getElementById("edHours").value,
+            about: document.getElementById("edAbout").value,
+            base: Number(document.getElementById("edBase").value || 0),
+            lesson: Number(document.getElementById("edLesson").value || 0),
+            special: Number(document.getElementById("edSpecial").value || 0),
+            slots: Number(document.getElementById("edSlots").value || 0),
+            theoryExam: Number(document.getElementById("edTheory").value || 0),
+            practiceExam: Number(document.getElementById("edPractice").value || 0),
+            start: Number(document.getElementById("edStart").value || 2),
+            teachers: Number(document.getElementById("edTeachers").value || 1),
+            pricePackages: document.getElementById("edPackages").value,
+            priceOther: document.getElementById("edOther").value,
+            automatic: document.getElementById("edAuto").checked,
+            classes,
+            languages,
+            termine: document.getElementById("edTermine").value.split(",").map((x) => x.trim()).filter(Boolean),
+            profile: {
+              installment_info: document.getElementById("edInstallment").value,
+              has_female_instructor: document.getElementById("edFemaleInstr").checked,
+              video_url: document.getElementById("edVideo").value.trim(),
+              gallery_urls: document.getElementById("edGallery").value.split(",").map((x) => x.trim()).filter(Boolean),
+              branches: branchesState.filter((x) => x.name),
+              instructors: instrState.filter((x) => x.name),
+              campaigns: campState.filter((x) => x.title),
+              intensive_courses: intensiveState.filter((x) => x.title)
+            }
+          })
+        }).then((x) => x.json());
+        if (r.ok) {
+          showMsg(msg, "ok", "✓ Profil gespeichert und sofort live geschaltet!");
+          const fresh = await fetch("/api/school/me").then((x) => x.json());
+          if (fresh.ok) renderSchoolPortal(fresh);
+        } else showMsg(msg, "err", r.error || "Speichern fehlgeschlagen.");
+      });
+
+      document.getElementById("spCode95Form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("c95Msg");
+        msg.hidden = true;
+        const r = await fetch("/api/school/code95", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            title: document.getElementById("c95Title").value,
+            category: document.getElementById("c95Cat").value,
+            nextDate: document.getElementById("c95Date").value,
+            priceEur: Number(document.getElementById("c95Price").value || 0),
+            seats: Number(document.getElementById("c95Seats").value || 5),
+            languages: document.getElementById("c95Langs").value.split(",").map((x) => x.trim()).filter(Boolean),
+            description: document.getElementById("c95Desc").value
+          })
+        }).then((x) => x.json());
+        if (r.ok) {
+          showMsg(msg, "ok", "✓ Code 95 Termin veröffentlicht!");
+          e.target.reset();
+          const fresh = await fetch("/api/school/me").then((x) => x.json());
+          if (fresh.ok) renderSchoolPortal(fresh);
+        } else showMsg(msg, "err", r.error || "Fehler beim Speichern.");
+      });
+
+      document.getElementById("spFeatForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("spFeatMsg");
+        msg.hidden = true;
+        const r = await fetch("/api/school/plan", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            businessPlan: portalData.school.businessPlan === "business_basic" ? "business_ultra" : portalData.school.businessPlan,
+            months: spMonths,
+            featuredCities: document.getElementById("spFeatCities").value.split(",").map((x) => x.trim()).filter(Boolean),
+            adBudgetEur: Number(document.getElementById("spAdBudget").value || 0)
+          })
+        }).then((x) => x.json());
+        if (r.ok) {
+          showMsg(msg, "ok", "✓ Stadt-Platzierung & Budget gespeichert!");
+          const fresh = await fetch("/api/school/me").then((x) => x.json());
+          if (fresh.ok) renderSchoolPortal(fresh);
+        } else showMsg(msg, "err", r.error || "Fehler.");
+      });
+
+      const me = await fetch("/api/school/me").then((r) => r.json()).catch(() => ({ ok: false }));
+      if (me.ok && me.school) renderSchoolPortal(me);
+    });
+  </script>
+</body>
+</html>
