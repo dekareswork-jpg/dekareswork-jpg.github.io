@@ -726,8 +726,8 @@
         cardsEl.innerHTML = (j.schools || []).map((s) =>
           `<a class="ai-match-chip" href="/kurs.html?id=${encodeURIComponent(s.id)}">
             <b>${window.FS.esc(s.name)}</b>
-            <span style="color:#93C5FD;">${s.lesson ? s.lesson + " €" : window.FS.esc(s.city)}</span>
-            ${s.slots > 0 ? `<span style="color:#6EE7B7;">· ${s.slots} frei</span>` : ""}
+            <span style="color:var(--primary);font-weight:700;">${s.lesson ? s.lesson + " €" : window.FS.esc(s.city)}</span>
+            ${s.slots > 0 ? `<span style="color:var(--emerald);font-weight:700;">· ${s.slots} frei</span>` : ""}
           </a>`
         ).join("");
       } catch (err) {
