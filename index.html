@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="/css/app.css" />
   <link rel="stylesheet" href="/css/home.css" />
 </head>
-<body class="c-body">
+<body class="c-body" data-cards="b">
   <div class="v12-intro" id="v12Intro"><canvas id="introCanvas" aria-hidden="true"></canvas><div class="i-brand"><b>Fahrschulescope</b><span>Vergleichsportal</span></div><button type="button" class="v12-btn i-skip" id="introSkip">Überspringen →</button></div>
   <header id="siteHeader"></header>
 
@@ -307,27 +307,8 @@
       </div>
     </section>
 
-    <!-- Section 2: Filterable Live Partner Cards (2-Zone SVG Flag Concept) -->
-    <section id="bewertungen">
-      <div class="container">
-        <div class="sec-head">
-          <div>
-            <div class="sec-kicker">Direkt anfragbare Partner-Fahrschulen</div>
-            <h2>Aktive Fahrschulen mit Preisen &amp; freien Plätzen</h2>
-          </div>
-          <div class="filter-pills">
-            <button type="button" class="f-pill on" data-home-flt="all">Alle</button>
-            <button type="button" class="f-pill" data-home-flt="tr">Türkisch</button>
-            <button type="button" class="f-pill" data-home-flt="fast">Schnellstart</button>
-            <a class="btn btn-primary btn-sm" href="/suche.html">
-              <span>Alle 8.700+ vergleichen</span>
-              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-            </a>
-          </div>
-        </div>
-        <div class="school-grid" id="homePartnerGrid"></div>
-      </div>
-    </section>
+    <!-- v19: Aktive Fahrschulen (Karten nach Referenzbild) -->
+    <section class="kc" id="bewertungen"><div class="container"><div class="kc-head"><h2 class="kc-h2">Aktive Fahrschulen mit <span class="kc-ul">Preisen &amp; freien Plätzen</span></h2><p class="kc-sub" id="kcSub">Geprüfte Partner-Fahrschulen mit freien Kapazitäten</p></div><div class="kc-bar"><div class="kc-chips"><a class="kc-chip" href="/suche.html"><span class="ic-a" aria-hidden="true">📍</span><svg class="ic-b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Ganz Deutschland</span></a><button type="button" class="kc-chip" data-kc="b197" aria-pressed="false"><span class="ic-a" aria-hidden="true">🚘</span><svg class="ic-b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/></svg><span>Klasse B / B197</span></button><button type="button" class="kc-chip" data-kc="fast" aria-pressed="false"><span class="ic-a" aria-hidden="true">📅</span><svg class="ic-b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Sofort freie Plätze</span></button><label class="kc-sort"><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Sortierung</span><select id="kcSort"><option value="best">Sortierung: Beste Treffer</option><option value="price">Sortierung: Günstigste zuerst</option><option value="rating">Sortierung: Beste Bewertung</option><option value="start">Sortierung: Schnellster Start</option></select></label></div><span class="kc-count" id="kcCount"></span></div><div class="kc-grid" id="kcGrid"></div><p class="kc-note">Preise: Schätzung aus Grundgebühr, 25 Fahrstunden, 12 Sonderfahrten sowie Prüfungs- und Lernmaterialgebühren laut Fahrschule. Der tatsächliche Preis hängt von deinem Lernfortschritt ab.</p><div class="kc-more"><a class="btn btn-primary" href="/suche.html">Alle 8.700+ Fahrschulen vergleichen →</a></div></div></section>
 
     <!-- Section 3: Interactive Live Calculator + Guide Split -->
     <section>
@@ -486,6 +467,7 @@
   <script src="/js/i18n.js"></script>
   <script src="/js/app.js"></script>
   <script src="/js/home-header.js"></script>
+  <script src="/js/home-cards.js"></script>
   <script src="/js/wizard.js"></script>
   <script>
     const aiPrompt = document.getElementById("aiPrompt");
