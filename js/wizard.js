@@ -133,8 +133,10 @@
     render();
     window.addEventListener("fs:langchange", () => {
       render();
-      if (window.FS_I18N && window.FS_I18N.getLang() !== "de") {
-        window.FS_I18N.applyLang(window.FS_I18N.getLang());
+      // nur den Assistenten neu übersetzen – applyLang() würde fs:langchange erneut auslösen (Endlosschleife)
+      if (window.FS_I18N && window.FS_I18N.getLang() !== "de" && window.FS_I18N.translateElement) {
+        window.FS_I18N.translateElement(containerEl);
+        if (navEl) window.FS_I18N.translateElement(navEl);
       }
     });
   };
