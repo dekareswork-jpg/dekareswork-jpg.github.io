@@ -10,144 +10,77 @@
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/home.css" />
 </head>
-<body>
+<body class="c-body">
+  <div class="v12-intro" id="v12Intro"><canvas id="introCanvas" aria-hidden="true"></canvas><div class="i-brand"><b>Fahrschulescope</b><span>Vergleichsportal</span></div><button type="button" class="v12-btn i-skip" id="introSkip">Überspringen →</button></div>
   <header id="siteHeader"></header>
 
   <main>
-    <!-- Executive Hero Stage with Animated Berlin A100 Driving Backdrop -->
-    <div class="stage-wrap" id="heroStageWrap">
-      <video id="heroBgMedia" class="hero-video-layer" autoplay muted loop playsinline preload="auto" poster="/img/berlin-a100-poster.webp" aria-hidden="true" tabindex="-1"><source src="/img/berlin-a100.mp4" type="video/mp4" /></video>
-      <div class="hero-video-scrim" aria-hidden="true"></div>
+    <!-- Demo v14: Collage-Hero -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="cBrush" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.1 0.16" numOctaves="2" seed="3" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.9" result="gaps"/><feComposite in="SourceGraphic" in2="gaps" operator="in" result="dry"/><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="w"/><feDisplacementMap in="dry" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <filter id="cRough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>
+      <filter id="cDry"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.75" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="c"/><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="8" result="w"/><feDisplacementMap in="c" in2="w" scale="4"/></filter>
+    </svg>
+    <div class="stage-wrap c-hero" id="heroStageWrap">
       <div class="container">
-        <div class="hero-split">
-          <div>
-            <div class="hero-metric-strip">
-              <div class="hm-item">
-                <strong class="hm-num hm-emerald" id="heroStatsBadge">8.708</strong>
-                <span class="hm-lbl">Geprüfte Fahrschulen</span>
+        <div class="c-grid">
+          <div class="c-poster">
+            <div class="c-mpills"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>8.708 Geprüfte Fahrschulen</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>16 Bundesländer</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Code 95 &amp; Berater</span></div>
+            <svg class="c-splat c-splat1" viewBox="0 0 200 120" aria-hidden="true"><g fill="#111"><circle cx="20" cy="60" r="4.0"/><circle cx="34" cy="40" r="2.0"/><circle cx="48" cy="72" r="1.6"/><circle cx="70" cy="30" r="3.0"/><circle cx="90" cy="90" r="1.4"/><circle cx="110" cy="50" r="2.6"/><circle cx="130" cy="20" r="1.2"/><circle cx="150" cy="80" r="3.4"/><circle cx="170" cy="44" r="1.8"/><circle cx="186" cy="96" r="1.2"/><circle cx="60" cy="100" r="2.0"/><circle cx="14" cy="20" r="1.4"/><path d="M150 80 l18 20 l-2 2 z M70 30 l-14 -18 l2 -2 z"/></g></svg>
+            <h1 class="hero-headline-clean c-h1"><span class="c-line c-line1">Die richtige Fahrschule</span></h1>
+            <div class="c-collage">
+              <div class="c-side c-left"><b>Auto · Motorrad · Lkw</b><span><b id="heroStatsBadge">8.708</b> geprüfte Fahrschulen in 16 Ländern</span></div>
+              <div class="c-art">
+                <picture><source media="(max-width: 720px)" srcset="/img/home/collage-car-m.png" /><img src="/img/home/collage-car.png" width="1468" height="834" alt="Fahrschulwagen als Collage: Mercedes W123 mit Fahrschul-Dachschild, Pinselstriche in Blau und Rot" /></picture>
+                <a class="c-credit" href="https://commons.wikimedia.org/wiki/File:Mercedes_W123_1_v_sst.jpg" target="_blank" rel="noopener">Foto: Mercedes W123, Wikimedia Commons, CC BY-SA 3.0 – freigestellt &amp; gerastert</a>
               </div>
-              <div class="hm-item">
-                <strong class="hm-num" data-no-i18n>16</strong>
-                <span class="hm-lbl">Bundesländer</span>
-              </div>
-              <div class="hm-item">
-                <strong class="hm-num">Code 95</strong>
-                <span class="hm-lbl">&amp; Berater</span>
-              </div>
+              <div class="c-side c-right"><b>Deutschlands unabhängiger Vergleich</b></div>
             </div>
-            <h1 class="hero-headline-clean">Die richtige Fahrschule <span class="hl-emerald">transparent</span> <span>finden.</span></h1>
-            <p class="hero-sub" data-i18n="hero_sub">Vergleiche über 8.700 Fahrschulen &amp; Code 95 Kurse in ganz Deutschland oder nutze deinen persönlichen KI- &amp; Fachberater (Basic / Pro / Ultra) für den kompletten Weg zum Führerschein.</p>
-
-            <!-- WithGrower-Style AI Prompt Composer -->
-            <div class="gw-wrap">
-              <div class="gw-glow-tr"></div>
-              <div class="gw-glow-bl"></div>
-              <form class="gw-composer" id="gwForm">
-                <div class="gw-input-wrap">
-                  <textarea id="aiPrompt" rows="2" aria-label="Fahrschulescope KI-Berater fragen"></textarea>
-                  <div class="gw-ph-ghost" id="gwGhost"><span id="gwGhostText"></span><span class="caret"></span></div>
-                </div>
-                <div class="gw-toolbar">
-                  <div class="gw-chips">
-                    <button type="button" class="gw-chip" data-chip="Schnellstart" onclick="toggleAiChip(this, 'Schnellstart')">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
-                      <span>Schnellstart</span>
-                    </button>
-                    <button type="button" class="gw-chip" data-chip="B197" onclick="toggleAiChip(this, 'B197')">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                      <span>B197 Automatik</span>
-                    </button>
-                    <button type="button" class="gw-chip" data-chip="Türkisch" onclick="toggleAiChip(this, 'Türkisch')">
-                      <svg style="width:13px;height:13px;border-radius:50%;" viewBox="0 0 24 24"><rect width="24" height="24" fill="#E30A17"/><circle cx="10" cy="12" r="5" fill="#fff"/><circle cx="11.4" cy="12" r="4" fill="#E30A17"/><polygon points="15.8,9.8 16.3,11.2 17.8,11.3 16.6,12.2 17.0,13.7 15.8,12.8 14.6,13.7 15.0,12.2 13.8,11.3 15.3,11.2" fill="#fff"/></svg>
-                      <span>Türkisch</span>
-                    </button>
-                    <button type="button" class="gw-chip" data-chip="Preise" onclick="toggleAiChip(this, 'Preise')">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5M8 10.5h5M8 13.5h5"/></svg>
-                      <span>Preise</span>
-                    </button>
-                    <button type="button" class="gw-chip" data-chip="Umschreibung" onclick="toggleAiChip(this, 'Umschreibung')">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10h10M7 14h6"/></svg>
-                      <span>Umschreibung</span>
-                    </button>
-                  </div>
-
-                  <div class="gw-actions">
-                    <button type="button" class="gw-icon-btn" id="heroGpsBtn" title="Meinen Standort nutzen" aria-label="Meinen Standort nutzen">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
-                    </button>
-                    <button type="submit" class="gw-send" id="gwSendBtn" disabled aria-label="KI-Berater fragen">
-                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
-                    </button>
-                  </div>
-                </div>
-              </form>
-
-              <div class="ai-reply-box" id="aiResultBox" hidden>
-                <div class="ai-reply-head">
-                  <span class="ai-model-tag" id="aiModelTag">Fahrschulescope AI · gpt-6.2-sol</span>
-                  <button type="button" class="ai-close" onclick="document.getElementById('aiResultBox').hidden=true" aria-label="Schließen">&#10005;</button>
-                </div>
-                <div class="ai-answer" id="aiAnswerText"></div>
-                <div class="ai-matches" id="aiMatchCards"></div>
-                <div style="display:flex;justify-content:flex-end;">
-                  <a class="btn btn-coral btn-sm" id="aiOpenSearchBtn" href="/suche.html">Alle Ergebnisse ansehen &rarr;</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="trust-strip">
-              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg> Kein Spam (max. 4 Schulen)</span>
-              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg> 396 Städte &amp; Erste Hilfe</span>
-              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg> Faires Ranking</span>
-            </div>
+            <h1 class="hero-headline-clean c-h1 c-h1b" aria-hidden="true"><span class="c-line c-line2">Transparent finden.</span></h1>
           </div>
 
-          <!-- Right Card: Clean FinTech Chip Search Card (Demo 4 Style, Steps 1 -> 4) -->
-          <aside class="hero-search-bezel" id="heroSearchBezel" aria-label="Fahrschule suchen">
+          <aside class="c-aside">
+            <div class="c-pills">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>8.708 Geprüfte Fahrschulen</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>16 Bundesländer</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Code 95 &amp; Berater</span>
+            </div>
+            <div class="hero-search-bezel c-card" id="heroSearchBezel" aria-label="Fahrschule suchen">
               <div class="hero-search-card" id="heroSearchCard" data-step="1">
                 <div class="ft-card-tabs" id="ftSearchTabs" role="tablist">
-                  <button type="button" class="ft-card-tab is-active" data-ft-mode="auto" role="tab" aria-selected="true">B / B197 Kurssuche</button>
-                  <button type="button" class="ft-card-tab" data-ft-mode="kod95" role="tab" aria-selected="false">Code 95 / LKW</button>
+                  <button type="button" class="ft-card-tab is-active" data-ft-mode="auto" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 10.5 7 6.6A2 2 0 0 1 8.9 5.3h6.2a2 2 0 0 1 1.9 1.3l1.5 3.9a2 2 0 0 1 1.5 1.9V17a1 1 0 0 1-1 1H18a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4.6a2 2 0 0 1 1.5-1.9ZM7.6 10h8.8l-1-2.7H8.6ZM7 14.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Zm10 0a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z"/></svg><span>B / B197 Kurssuche</span></button>
+                  <button type="button" class="ft-card-tab" data-ft-mode="kod95" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 6h12v9h1V9h3.6l3.4 3.8V16h-1.1a2.5 2.5 0 0 1-4.8 0H9.9a2.5 2.5 0 0 1-4.8 0H2Zm15 5h3l-1.8-2H17ZM7.5 17.2a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Zm10 0a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z"/></svg><span>Code 95 / LKW</span></button>
                 </div>
-
                 <form class="hero-step hero-step-1" id="heroSearchForm" data-step-panel="1" novalidate>
                   <div class="hero-search-rows">
-                    <div class="field hero-search-city">
-                      <div class="ft-plz-box">
-                        <span class="ft-plz-badge" data-no-i18n>PLZ</span>
-                        <input id="hCity" name="stadt" placeholder="Berlin, Duisburg oder 47051" autocomplete="off" />
+                    <label class="c-lbl" for="hCity">Wo suchst du? (PLZ oder Stadt)</label>
+                    <div class="field hero-search-city"><div class="ft-plz-box"><svg class="c-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21.5s-7-6.1-7-11.5a7 7 0 0 1 14 0c0 5.4-7 11.5-7 11.5z"/><circle cx="12" cy="10" r="2.6"/></svg><input id="hCity" name="stadt" placeholder="Berlin, Duisburg oder 47051" autocomplete="off" /></div></div>
+                    <label class="c-lbl" for="hBl">Bundesland</label>
+                    <div class="field ft-bl-field"><select id="hBl" name="bl"><option value="">Alle 16 Bundesländer</option></select></div>
+                    <span class="c-lbl" id="cUmk">Umkreis</span>
+                    <div class="ft-radius-pills c-km" id="ftRadiusPills" role="group" aria-labelledby="cUmk">
+                      <button type="button" class="ft-km-pill" data-km="5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>5 km</button><button type="button" class="ft-km-pill is-on" data-km="15"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>15 km</button><button type="button" class="ft-km-pill" data-km="30"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>30 km</button>
+                    </div>
+                    <select id="hRadius" name="umkreis" hidden><option value="5">5 km</option><option value="15" selected>15 km</option><option value="30">30 km</option></select>
+                    <button class="btn hero-search-submit c-brush-btn" type="submit"><span id="ftSubmitLabel">Schritt 2: Klasse wählen</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+                    <p class="c-trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>100% Unabhängig</span><i></i><span>TÜV &amp; DEKRA konform</span><i></i><span>Kostenlos</span></p>
+                  </div>
+                  <div class="gw-wrap c-ki">
+                    <div class="gw-composer" id="gwFormWrap">
+                      <div class="c-ki-row">
+                        <svg class="c-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M10 3l1.6 4.9L16.5 9.5l-4.9 1.6L10 16l-1.6-4.9L3.5 9.5l4.9-1.6z"/><path d="M18 13l.8 2.2 2.2.8-2.2.8L18 19l-.8-2.2-2.2-.8 2.2-.8z"/></svg>
+                        <div class="gw-input-wrap"><b class="c-ki-title">KI-Berater:</b><textarea id="aiPrompt" rows="1" aria-label="KI-Berater fragen" placeholder="z.B. „Fahrschule in Berlin mit B197 Automatik…“"></textarea><div class="gw-ph-ghost" id="gwGhost" hidden><span id="gwGhostText"></span></div></div>
+                        <button type="button" class="gw-send" id="gwSendBtn" disabled aria-label="KI-Berater fragen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+                      </div>
+                      <div class="gw-chips c-ki-chips">
+                        <button type="button" class="gw-chip" data-chip="Schnellstart" onclick="toggleAiChip(this, 'Schnellstart')">Schnellstart</button><button type="button" class="gw-chip" data-chip="B197" onclick="toggleAiChip(this, 'B197')">B197 Automatik</button><button type="button" class="gw-chip" data-chip="Türkisch" onclick="toggleAiChip(this, 'Türkisch')">Türkisch</button><button type="button" class="gw-chip" data-chip="Preise" onclick="toggleAiChip(this, 'Preise')">Preise</button>
                       </div>
                     </div>
-
-                    <div class="ft-sub-row">
-                      <div class="field ft-bl-field">
-                        <select id="hBl" name="bl" aria-label="Bundesland"><option value="">Alle 16 Bundesländer</option></select>
-                      </div>
-                      <div class="ft-radius-group" role="group" aria-label="Umkreis">
-                        <span class="ft-radius-lbl">Umkreis:</span>
-                        <div class="ft-radius-pills" id="ftRadiusPills">
-                          <button type="button" class="ft-km-pill" data-km="5">5 km</button>
-                          <button type="button" class="ft-km-pill is-on" data-km="15">15 km</button>
-                          <button type="button" class="ft-km-pill" data-km="30">30 km</button>
-                        </div>
-                        <select id="hRadius" name="umkreis" hidden>
-                          <option value="5">5 km</option>
-                          <option value="15" selected>15 km</option>
-                          <option value="30">30 km</option>
-                        </select>
-                      </div>
-                    </div>
-
-                    <button class="btn hero-search-submit" type="submit">
-                      <span id="ftSubmitLabel">Schritt 2: Klasse wählen</span>
-                      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-                    </button>
                   </div>
                 </form>
-
                 <div class="hero-step" id="heroStep2" data-step-panel="2" hidden>
                 <div class="hero-step-head">
                   <span class="hero-step-summary" id="heroStepSummary" data-no-i18n>15 km</span>
@@ -294,109 +227,31 @@
                 </div>
               </div>
             </div>
+            </div>
+            <div class="ai-reply-box" id="aiResultBox" hidden>
+                <div class="ai-reply-head">
+                  <span class="ai-model-tag" id="aiModelTag">Fahrschulescope AI · gpt-6.2-sol</span>
+                  <button type="button" class="ai-close" onclick="document.getElementById('aiResultBox').hidden=true" aria-label="Schließen">&#10005;</button>
+                </div>
+                <div class="ai-answer" id="aiAnswerText"></div>
+                <div class="ai-matches" id="aiMatchCards"></div>
+                <div style="display:flex;justify-content:flex-end;">
+                  <a class="btn btn-coral btn-sm" id="aiOpenSearchBtn" href="/suche.html">Alle Ergebnisse ansehen &rarr;</a>
+                </div>
+              </div>
           </aside>
         </div>
+
+
       </div>
     </div>
 
-    <!-- Section 1: 4 Platform Pillars -->
-    <section>
-      <div class="container">
-        <div class="sec-head">
-          <div>
-            <div class="sec-kicker">Alles auf einer Plattform</div>
-            <h2>4 Bereiche für deinen Führerschein &amp; Beruf</h2>
-          </div>
-          <a class="btn btn-primary btn-sm" href="/mein-bereich.html">
-            <span>Zu Mein Bereich (Basic / Pro / Ultra)</span>
-            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-          </a>
-        </div>
+    <!-- v17: Bereiche (mobil ganz oben) -->
+    <section class="k-top"><div class="container">        <div class="k-hubs" id="bereiche"><a class="k-hub" href="/suche.html"><svg class="k-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M5.2 10.5c2.2-.7 4.5-1 6.8-1s4.6.3 6.8 1M10.3 13.6 7.5 18.6M13.7 13.6l2.8 5"/></svg><h3><span class="k-num k-y">01</span> <span class="k-t" data-no-i18n data-tr="SÜRÜCÜ KURSU BUL">Fahrschule finden</span></h3><p>Preise, Bewertungen &amp; freie Termine vergleichen</p><span class="k-link"><span data-no-i18n data-tr="Kursları Karşılaştır">Kurse vergleichen</span> <svg class="k-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></span></a><a class="k-hub" href="/kod95.html"><svg class="k-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M1.5 5.5h13v10h-13z"/><path d="M14.5 8.5h4.2l3.8 4v3h-8z"/><path d="M16 9.8v2.6h4"/><circle cx="5.5" cy="17.2" r="2"/><circle cx="18" cy="17.2" r="2"/></svg><h3><span class="k-num k-b">02</span> <span class="k-t" data-no-i18n data-tr="MESLEKİ SÜRÜCÜLÜK">Berufs&shy;kraftfahrer</span></h3><p>LKW, Bus &amp; Code 95 Module</p><span class="k-link"><span data-no-i18n data-tr="Modülleri İncele">Module ansehen</span> <svg class="k-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></span></a><a class="k-hub" href="/dokumente.html"><svg class="k-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5.5 2.5h9l4 4v15h-13z"/><path d="M14.5 2.5v4h4M8.5 10.5h7M8.5 13.5h7M8.5 16.5h5"/></svg><h3><span class="k-num k-r">03</span> <span class="k-t" data-no-i18n data-tr="DOKÜMAN MERKEZİ">Document Center</span></h3><p>Checklisten, Anträge &amp; Erste-Hilfe-Leitfäden</p><span class="k-link"><span data-no-i18n data-tr="Belgeleri Gör">Dokumente öffnen</span> <svg class="k-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></span></a><a class="k-hub" href="/service-center.html"><svg class="k-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4.5 13v-1.5a7.5 7.5 0 0 1 15 0V13"/><rect x="3" y="12.5" width="3.5" height="5.5" rx="1.5"/><rect x="17.5" y="12.5" width="3.5" height="5.5" rx="1.5"/><path d="M19.2 18c0 2-2 3-5.2 3h-1.5"/></svg><h3><span class="k-num k-k">04</span> <span class="k-t" data-no-i18n data-tr="HİZMET MERKEZİ">Service Center</span></h3><p>KI-Beratung &amp; Fahrschul-Wechsel</p><span class="k-link"><span data-no-i18n data-tr="Destek Al">Hilfe holen</span> <svg class="k-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></span></a></div>
+        <svg class="k-splat" viewBox="0 0 120 120" aria-hidden="true"><g fill="#111"><circle cx="30" cy="40" r="3"/><circle cx="50" cy="20" r="1.6"/><circle cx="80" cy="60" r="2.4"/><circle cx="96" cy="30" r="1.4"/><circle cx="60" cy="96" r="2.8"/><circle cx="20" cy="80" r="1.6"/><path d="M80 60l22 -14 1 2zM60 96l12 18-2 1z"/></g></svg><svg class="k-ink k-ink1" viewBox="0 0 60 60" aria-hidden="true"><g fill="#111"><circle cx="10" cy="12" r="1.6"/><circle cx="22" cy="6" r="1"/><circle cx="6" cy="30" r="1.2"/><circle cx="16" cy="44" r=".9"/><circle cx="30" cy="20" r=".7"/><path d="M2 18l12 4-.4 1z"/></g></svg><svg class="k-ink k-ink2" viewBox="0 0 60 60" aria-hidden="true"><g fill="#111"><circle cx="50" cy="20" r="2.4"/><circle cx="38" cy="8" r="1"/><circle cx="56" cy="38" r="1.2"/><circle cx="44" cy="48" r=".8"/><circle cx="30" cy="12" r=".8"/><path d="M14 8l14 6-.5 1zM46 4l-3 8-1-.4zM58 44l-6 10-.8-.5z"/></g></svg><svg class="k-ink k-ink3" viewBox="0 0 60 80" aria-hidden="true"><g fill="#111"><circle cx="12" cy="34" r="3.4"/><circle cx="6" cy="18" r="1"/><circle cx="20" cy="56" r="1.2"/><circle cx="4" cy="62" r=".8"/><circle cx="26" cy="74" r="1"/><path d="M0 42l10-3 .3 1zM14 6l4 12-1 .3zM10 50l-8 12-.8-.6z"/></g></svg></div></section>
 
-        <div class="hub-grid-4">
-          <a class="hub-card" href="/suche.html">
-            <span class="hub-tag">Fahrschule finden</span>
-            <h3>Fahrschulen vergleichen</h3>
-            <p style="font-size:0.9rem;color:var(--muted);">Über 8.700 Standorte, transparente Preise, B197 Automatik, Wunschsprache &amp; direkte Angebotsvermittlung.</p>
-          </a>
-
-          <a class="hub-card" href="/kod95.html">
-            <span class="hub-tag">Berufskraftfahrer</span>
-            <h3>Code 95 Prüfungen &amp; Kurse</h3>
-            <p style="font-size:0.9rem;color:var(--muted);">IHK Grundqualifikation, 5-Module-Weiterbildung (35 Std.) und Kombi-Pakete C/CE &amp; D deutschlandweit finden.</p>
-          </a>
-
-          <a class="hub-card" href="/dokumente.html">
-            <span class="hub-tag">Leitfaden &amp; Docs</span>
-            <h3>Document Center &amp; Wissen</h3>
-            <p style="font-size:0.9rem;color:var(--muted);">Alle 12+ Pflicht-Dokumente zum Download, 6-Schritte-Behördenguide und Erklärvideos.</p>
-          </a>
-
-          <a class="hub-card" href="/service-center.html">
-            <span class="hub-tag">Service Center</span>
-            <h3>Persönliche Extras</h3>
-            <p style="font-size:0.9rem;color:var(--muted);">Begleitung zur Fahrschule, Übersetzungen, Behördenservice &amp; Schnellstart-Termine flexibel dazubuchen.</p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Student Subscription Tiers (Basic / Pro / Ultra) -->
-    <section>
-      <div class="container">
-        <div class="sec-head">
-          <div>
-            <div class="sec-kicker">Mitgliedschaft für Fahrschüler (1, 2 oder 3 Monate)</div>
-            <h2>Basic, Pro &amp; Ultra — dein privater Begleiter</h2>
-          </div>
-          <a class="btn btn-soft btn-sm" href="/mein-bereich.html">Tarif im Bereich „Mein Bereich“ wählen &rarr;</a>
-        </div>
-
-        <div class="pricing-grid-3">
-          <div class="plan-card">
-            <div>
-              <div class="sec-kicker">Basic · ab 9 € / Monat</div>
-              <h3>Basic</h3>
-              <div class="plan-price" style="margin:8px 0;">9 € <small>/ 1 Mon. · 19 € / 3 Mon.</small></div>
-              <ul class="plan-list">
-                <li>&#10003; Privates Hintergrund-Profil</li>
-                <li>&#10003; Vergleich &amp; Angebotsanfrage über uns</li>
-                <li>&#10003; Wir sprechen Fahrschulen für dich an</li>
-              </ul>
-            </div>
-            <a class="btn btn-soft" href="/mein-bereich.html?plan=basic">Basic wählen &rarr;</a>
-          </div>
-
-          <div class="plan-card is-popular">
-            <div>
-              <div class="sec-kicker">Pro · Beliebt · ab 19 € / Monat</div>
-              <h3>Pro</h3>
-              <div class="plan-price" style="margin:8px 0;">19 € <small>/ 1 Mon. · 45 € / 3 Mon.</small></div>
-              <ul class="plan-list">
-                <li>&#10003; Alles aus Basic inklusive</li>
-                <li>&#10003; Persönlicher KI-Assistent (24/7) im Profil</li>
-                <li>&#10003; Document Center &amp; Wissensvideos</li>
-              </ul>
-            </div>
-            <a class="btn btn-primary" href="/mein-bereich.html?plan=pro">Pro aktivieren &rarr;</a>
-          </div>
-
-          <div class="plan-card is-ultra">
-            <div>
-              <span class="badge-featured">Ultra · KI + Mensch</span>
-              <h3 style="margin-top:8px;color:#fff;">Ultra</h3>
-              <div class="plan-price" style="margin:8px 0;color:#fff;">49 € <small>/ 1 Mon. · 119 € / 3 Mon.</small></div>
-              <ul class="plan-list">
-                <li>&#10003; Persönliche KI + zugewiesener Berater</li>
-                <li>&#10003; Direkte Abstimmung mit Fahrschule &amp; Amt</li>
-                <li>&#10003; Priorität bei Terminen &amp; Umschreibung</li>
-              </ul>
-            </div>
-            <a class="btn btn-coral" href="/mein-bereich.html?plan=ultra">Ultra starten &rarr;</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- v16: Tarife -->
+    <section class="k-tarife" id="tarife"><div class="container"><div class="k-divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M10 30 C 200 28, 400 33, 560 30" stroke="#999" stroke-width="2" fill="none"/><path d="M640 30 C 800 27, 1000 33, 1190 29" stroke="#999" stroke-width="2" fill="none"/><path d="M612 4 C 598 20, 592 36, 598 54 M 588 42 L 598 56 L 612 48" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><div class="k-head"><p class="k-kicker" data-no-i18n data-trh="SÜRÜCÜ ADAYLARI İÇİN &lt;span class=&quot;k-ul&quot;&gt;ÜYELİK&lt;/span&gt; (1, 2 VEYA 3 AY)"><span class="k-ul">Mitgliedschaft</span> für Fahrschüler (1, 2 oder 3 Monate)</p><h2><span data-no-i18n data-tr="BASIC, PRO &amp; ULTRA —">Basic, Pro &amp; Ultra —</span> <span class="k-brush-ul" data-no-i18n data-tr="KİŞİSEL REHBERİN">dein <span class="k-dk">privater </span>Begleiter</span></h2></div><div class="k-plans"><div class="k-plan k-basic"><span class="k-badge" style="text-transform:none">BASIC</span><div class="k-price"><b>9 €</b><small><span data-no-i18n data-tr="/ Ay">/ Monat</span></small></div><p class="k-sub"><span data-no-i18n data-tr="1 Aylık Temel Rehberlik">1 Monat Basis-Begleitung</span></p><ul class="k-feat"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-no-i18n data-tr="Sürücü Kursu Karşılaştırma">Fahrschulen vergleichen</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-no-i18n data-tr="Temel Doküman Erişimi">Basis-Dokumente</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-no-i18n data-tr="1 Ay Boyunca Geçerli">1 Monat gültig</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-no-i18n data-tr="Standart Rehberlik Desteği">Standard-Support</span></li></ul><a class="k-btn k-btn-line" href="/mein-bereich.html?plan=basic"><span data-no-i18n data-tr="Basic Seç">Basic wählen</span> <svg class="k-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></a></div><div class="k-plan k-pro"><span class="k-tape" data-no-i18n data-tr="EN POPÜLER">Beliebteste Wahl</span><span class="k-badge" style="text-transform:none">PRO</span><div class="k-price"><b>19 €</b><small><span data-no-i18n data-tr="/ Ay">/ Monat</span></small></div><p class="k-sub"><span data-no-i18n data-tr="2 Aylık En Çok Tercih Edilen">2 Monate · am häufigsten gewählt</span></p><ul class="k-feat"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-no-i18n data-tr="Öncelikli KI-Asistanı">Priorisierter KI-Assistent</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-no-i18n data-tr="Sınav İpuçları &amp; Hazırlık Belgeleri">Prüfungstipps &amp; Lernunterlagen</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-no-i18n data-tr="Tüm Kurs Karşılaştırmaları">Alle Fahrschul-Vergleiche</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-no-i18n data-tr="2 Ay Boyunca Sınırsız Erişim">2 Monate unbegrenzter Zugang</span></li></ul><a class="k-btn k-btn-blue" href="/mein-bereich.html?plan=pro"><span data-no-i18n data-tr="Pro Seç">Pro wählen</span> <svg class="k-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></a></div><div class="k-plan k-ultra"><span class="k-badge" style="text-transform:none">ULTRA</span><div class="k-price"><b>49 €</b><small><span data-no-i18n data-tr="/ Ay">/ Monat</span></small></div><p class="k-sub"><span data-no-i18n data-tr="3 Aylık VIP &amp; Birebir Danışmanlık">3 Monate · VIP &amp; persönliche Beratung</span></p><ul class="k-feat"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-no-i18n data-tr="Birebir Danışman &amp; Sınav Hazırlığı">Fachberater &amp; Prüfungsvorbereitung</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-no-i18n data-tr="Tüm Belgeler &amp; VIP Destek">Alle Dokumente &amp; VIP-Support</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-no-i18n data-tr="3 Ay Boyunca Tam Paket">3 Monate Komplettpaket</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-no-i18n data-tr="Kurs Değişiminde Destek">Hilfe beim Fahrschul-Wechsel</span></li></ul><a class="k-btn k-btn-brush" href="/mein-bereich.html?plan=ultra"><span data-no-i18n data-tr="Ultra Seç">Ultra wählen</span> <svg class="k-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></a></div></div><div class="k-mplans"><div class="k-mplan k-basic"><h3>BASIC</h3><span class="k-mprice" data-no-i18n data-tr="9 € / Ay">9 € / Monat</span><ul class="k-mlist"><li><i class="k-dot"></i><span data-no-i18n data-tr="Temel Karşılaştırma &amp; Arama">Vergleich &amp; Suche</span></li><li><i class="k-dot"></i><span data-no-i18n data-tr="Hızlı Başvuru">Schnelle Anfrage</span></li></ul><a class="k-mbtn" href="/mein-bereich.html?plan=basic"><span data-no-i18n data-tr="Paket Seç">Paket wählen</span> <svg class="k-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></a></div><div class="k-mplan k-pro"><span class="k-mtape" data-no-i18n data-tr="POPÜLER">Beliebt</span><h3>PRO</h3><span class="k-mprice" data-no-i18n data-tr="19 € / Ay">19 € / Monat</span><ul class="k-mlist"><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#111"/><polyline points="17 8.5 10.5 15.5 7 12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-no-i18n data-tr="Akıllı Karşılaştırma &amp; Danışman">Smarter Vergleich &amp; Berater</span></li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#111"/><polyline points="17 8.5 10.5 15.5 7 12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-no-i18n data-tr="Öncelikli Destek &amp; Kayıt">Priorität &amp; Anmeldung</span></li></ul><a class="k-mbtn" href="/mein-bereich.html?plan=pro"><span data-no-i18n data-tr="Hemen Başla">Jetzt starten</span> <svg class="k-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></a></div><div class="k-mplan k-ultra"><h3>ULTRA</h3><span class="k-mprice" data-no-i18n data-tr="49 € / Ay">49 € / Monat</span><ul class="k-mlist"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-no-i18n data-tr="VIP Danışmanlık">VIP-Beratung</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-no-i18n data-tr="Randevu &amp; Resmi İşlemler">Termine &amp; Amt inklusive</span></li></ul><a class="k-mbtn" href="/mein-bereich.html?plan=ultra"><span data-no-i18n data-tr="Ultra Başla">Ultra starten</span> <svg class="k-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></a></div></div></div></div></section>
 
     <!-- Section 1b: 4-Step Guided Process -->
     <section>
@@ -453,7 +308,7 @@
     </section>
 
     <!-- Section 2: Filterable Live Partner Cards (2-Zone SVG Flag Concept) -->
-    <section>
+    <section id="bewertungen">
       <div class="container">
         <div class="sec-head">
           <div>
@@ -630,8 +485,7 @@
   <script src="/js/data.js"></script>
   <script src="/js/i18n.js"></script>
   <script src="/js/app.js"></script>
-  <script src="/js/fluid-cursor.js"></script>
-  <script src="/js/hero-3d.js" defer></script>
+  <script src="/js/home-header.js"></script>
   <script src="/js/wizard.js"></script>
   <script>
     const aiPrompt = document.getElementById("aiPrompt");
@@ -954,7 +808,6 @@
         if (heroWizardState.step >= 2) syncStepSummary();
       });
 
-      tickTypewriter();
       aiPrompt.addEventListener("input", () => {
         aiPrompt.style.height = "auto";
         aiPrompt.style.height = Math.min(120, Math.max(52, aiPrompt.scrollHeight)) + "px";
@@ -965,7 +818,7 @@
       aiPrompt.addEventListener("keydown", (e) => {
         if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (!gwSendBtn.disabled) askAiAdvisor(); }
       });
-      document.getElementById("gwForm").addEventListener("submit", (e) => { e.preventDefault(); askAiAdvisor(); });
+      gwSendBtn.addEventListener("click", (e) => { e.preventDefault(); askAiAdvisor(); });
 
       const gpsBtn = document.getElementById("heroGpsBtn");
       if (gpsBtn && navigator.geolocation) {
@@ -1011,6 +864,11 @@
 
       window.FS_WIZARD(document.getElementById("wizardBox"), document.getElementById("stepNav"));
     });
+  </script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+  <script type="module">
+    let gl = false; try { gl = !!document.createElement("canvas").getContext("webgl2"); } catch (e) {}
+    if (gl) { import("/js/intro/intro.js"); } else { document.getElementById("v12Intro").remove(); document.body.classList.add("c-nogl"); }
   </script>
 </body>
 </html>
