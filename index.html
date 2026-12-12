@@ -72,7 +72,7 @@
                     <div class="gw-composer" id="gwFormWrap">
                       <div class="c-ki-row">
                         <svg class="c-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M10 3l1.6 4.9L16.5 9.5l-4.9 1.6L10 16l-1.6-4.9L3.5 9.5l4.9-1.6z"/><path d="M18 13l.8 2.2 2.2.8-2.2.8L18 19l-.8-2.2-2.2-.8 2.2-.8z"/></svg>
-                        <div class="gw-input-wrap"><b class="c-ki-title">KI-Berater:</b><div class="c-ki-field"><textarea id="aiPrompt" rows="1" aria-label="KI-Berater fragen"></textarea><div class="gw-ph-ghost" id="gwGhost" aria-hidden="true"><span id="gwGhostText"></span><span class="caret"></span></div></div></div>
+                        <div class="gw-input-wrap"><b class="c-ki-title">KI-Berater:</b><div class="c-ki-field"><textarea id="aiPrompt" rows="1" aria-label="KI-Berater fragen"></textarea><div class="gw-ph-ghost" id="gwGhost" aria-hidden="true" data-no-i18n><span id="gwGhostText"></span><span class="caret"></span></div></div></div>
                         <button type="button" class="gw-send" id="gwSendBtn" disabled aria-label="KI-Berater fragen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
                       </div>
                       <div class="gw-chips c-ki-chips">
@@ -477,21 +477,14 @@
     const activeAiChips = new Set();
 
     function getPromptPool() {
-      const l = window.FS_I18N ? window.FS_I18N.getLang() : "de";
-      if (l === "tr") {
-        return [
-          "Duisburg 47051'de Türkçe anlatan B197 kursu öner...",
-          "Berlin'de en hızlı boş kontenjan ve fiyatlar nasıl?",
-          "Ehliyet çevirme (Umschreibung) için adımlar ve ücretler neler?",
-          "München'de uygun fiyatlı sürücü kurslarını karşılaştır..."
-        ];
-      }
+      const T = window.FS_I18N;
+      const l = T ? T.getLang() : "de";
       return [
         "Suche B197 Automatik Fahrschule in Duisburg 47051 auf Türkisch...",
         "Welche Fahrschulen in Berlin haben aktuell freie Plätze?",
         "Was kostet Klasse B in München inkl. Sonderfahrten?",
         "Wo mache ich Erste Hilfe & Antrag in Köln?"
-      ];
+      ].map((s) => (T && l !== "de" ? T.translateText(s, l) : s));
     }
 
     let pIdx = 0, cIdx = 0, deleting = false;

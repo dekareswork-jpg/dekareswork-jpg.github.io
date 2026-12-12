@@ -84,7 +84,6 @@
           <button class="btn btn-primary" type="submit">Einloggen</button>
           <div class="form-msg" id="loginMsg" hidden></div>
         </form>
-        <p style="margin-top:14px;font-size:0.78rem;color:var(--subtle);">Standardzugang (Lokal): <code>admin</code> / <code>Fahrschulescope2026!</code></p>
       </div>
     </div>
 
@@ -665,7 +664,7 @@
     window.issueSchoolLogin = async (schoolId, defEmail) => {
       const email = prompt("Login-E-Mail für diese Fahrschule:", defEmail || "");
       if (!email) return;
-      const password = prompt("Start-Passwort festlegen:", "Partner2026!");
+      const password = prompt("Start-Passwort festlegen (mind. 10 Zeichen, leer = zufällig):", "");
       if (!password) return;
       const plan = prompt("Business-Tarif (business_basic / business_pro / business_ultra):", "business_pro") || "business_pro";
       const r = await api(`/api/admin/schools/${encodeURIComponent(schoolId)}/account`, {

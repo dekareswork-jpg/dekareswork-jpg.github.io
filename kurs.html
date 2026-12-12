@@ -48,7 +48,7 @@
       const planBadge = s.businessPlan === "business_ultra"
         ? '<span class="badge-featured">&#9733; Empfohlen · Business Ultra</span>'
         : (s.partner ? '<span class="badge-partner">&#10003; Business Pro · Verifiziert</span>' : '<span class="badge-free">Business Basic · Nur Kontaktdaten</span>');
-      const badgeCode = `<a href="${location.origin}/kurs.html?id=${encodeURIComponent(s.id)}" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:#2563EB;color:#fff;font-family:sans-serif;font-weight:700;text-decoration:none;">Fahrschulescope &middot; ${s.name}</a>`;
+      const badgeCode = `<a href="${location.origin}/kurs.html?id=${encodeURIComponent(s.id)}" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:#2563EB;color:#fff;font-family:sans-serif;font-weight:700;text-decoration:none;">Fahrschulescope &middot; ${esc(s.name)}</a>`;
 
       const campaignsHtml = Array.isArray(p.campaigns) && p.campaigns.length
         ? `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">${p.campaigns.map((c) => `<span class="badge" style="background:var(--emerald-soft);color:var(--emerald);padding:6px 12px;"><b>${esc(c.badge || "Aktion")}:</b> ${esc(c.title)}${c.valid_until ? ` (bis ${esc(c.valid_until)})` : ""}</span>`).join("")}</div>`
@@ -59,11 +59,11 @@
         : "";
 
       const instructorsHtml = Array.isArray(p.instructors) && p.instructors.length
-        ? `<div class="panel"><div class="sec-kicker">Team &amp; Fahrlehrer</div><div style="display:grid;gap:10px;">${p.instructors.map((ins) => `<div style="padding:10px 12px;border:1px solid var(--line-soft);border-radius:12px;"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><b>${esc(ins.name)}</b>${ins.female ? '<span class="badge-female">Fahrlehrerin</span>' : ""}</div><small style="color:var(--muted);">${(ins.langs || []).join(", ")}${(ins.classes || []).length ? " · Klassen: " + ins.classes.join(", ") : ""}</small>${ins.bio ? `<p style="font-size:0.84rem;color:var(--muted);margin-top:4px;">${esc(ins.bio)}</p>` : ""}</div>`).join("")}</div></div>`
+        ? `<div class="panel"><div class="sec-kicker">Team &amp; Fahrlehrer</div><div style="display:grid;gap:10px;">${p.instructors.map((ins) => `<div style="padding:10px 12px;border:1px solid var(--line-soft);border-radius:12px;"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><b>${esc(ins.name)}</b>${ins.female ? '<span class="badge-female">Fahrlehrerin</span>' : ""}</div><small style="color:var(--muted);">${esc((ins.langs || []).join(", "))}${(ins.classes || []).length ? " · Klassen: " + esc(ins.classes.join(", ")) : ""}</small>${ins.bio ? `<p style="font-size:0.84rem;color:var(--muted);margin-top:4px;">${esc(ins.bio)}</p>` : ""}</div>`).join("")}</div></div>`
         : "";
 
       const intensiveHtml = Array.isArray(p.intensive_courses) && p.intensive_courses.length
-        ? `<div class="panel"><div class="sec-kicker">Intensivkurse / Schnellkurse</div><div style="display:grid;gap:8px;">${p.intensive_courses.map((ic) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line-soft);border-radius:12px;"><div><b>${esc(ic.title)}</b><br><small style="color:var(--muted);">Start: ${esc(ic.start_date || "Auf Anfrage")} · ${esc(ic.duration || "")}</small></div><div style="text-align:right;"><b>${ic.price_eur ? eur(ic.price_eur) : "Paket"}</b><br><small style="color:var(--emerald);">${ic.seats ? ic.seats + " Plätze" : ""}</small></div></div>`).join("")}</div></div>`
+        ? `<div class="panel"><div class="sec-kicker">Intensivkurse / Schnellkurse</div><div style="display:grid;gap:8px;">${p.intensive_courses.map((ic) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line-soft);border-radius:12px;"><div><b>${esc(ic.title)}</b><br><small style="color:var(--muted);">Start: ${esc(ic.start_date || "Auf Anfrage")} · ${esc(ic.duration || "")}</small></div><div style="text-align:right;"><b>${ic.price_eur ? eur(ic.price_eur) : "Paket"}</b><br><small style="color:var(--emerald);">${ic.seats ? esc(ic.seats) + " Plätze" : ""}</small></div></div>`).join("")}</div></div>`
         : "";
 
       const code95Html = Array.isArray(p.code95_offerings) && p.code95_offerings.length
