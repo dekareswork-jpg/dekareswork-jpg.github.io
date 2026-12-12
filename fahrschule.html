@@ -51,7 +51,16 @@
       const { esc, renderSchoolCard, rememberSchools } = window.FS;
       const city = new URLSearchParams(location.search).get("stadt") || "Aachen";
       document.title = `Fahrschule in ${city} — Vergleich & Preise | Fahrschulescope`;
-      document.getElementById("cityTitle").innerHTML = `Fahrschule in <span class="grad">${esc(city)}</span>`;
+      const renderCityTitle = () => {
+        const de = `Fahrschule in ${city}`;
+        const T = window.FS_I18N;
+        const txt = T ? T.translateText(de, T.getLang()) : de;
+        const el = document.getElementById("cityTitle");
+        el.setAttribute("data-no-i18n", "");
+        el.innerHTML = esc(txt).replace(esc(city), `<span class="grad">${esc(city)}</span>`);
+      };
+      renderCityTitle();
+      window.addEventListener("fs:langchange", renderCityTitle);
       document.getElementById("cityAlarmLink").href = `/platz-alarm.html?stadt=${encodeURIComponent(city)}`;
       document.getElementById("cityGuideLink").href = `/fuehrerschein.html?stadt=${encodeURIComponent(city)}`;
 

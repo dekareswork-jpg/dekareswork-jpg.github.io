@@ -36,11 +36,6 @@
               <button class="btn btn-primary" type="submit">Ins Business-Portal einloggen</button>
               <div class="form-msg" id="schLMsg" hidden></div>
             </form>
-            <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line-soft);display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <small style="color:var(--subtle);font-weight:700;">Demo-Partner:</small>
-              <button type="button" class="mini-btn" onclick="fillSchoolDemo('partner@rheinfahrt.de','Partner2026!')">Rheinfahrt Duisburg (Ultra)</button>
-              <button type="button" class="mini-btn" onclick="fillSchoolDemo('leverkusen@westermann.de','Partner2026!')">Westermann Leverkusen (Ultra)</button>
-            </div>
           </div>
 
           <div class="panel" style="border:2px solid var(--primary);">
@@ -361,11 +356,6 @@
       if (qp.get("plan") && ["business_basic", "business_pro", "business_ultra"].includes(qp.get("plan"))) {
         document.getElementById("clPlan").value = qp.get("plan");
       }
-
-      window.fillSchoolDemo = (email, pass) => {
-        document.getElementById("schLEmail").value = email;
-        document.getElementById("schLPass").value = pass;
-      };
 
       async function pickClaimSchool(id, name, city) {
         document.getElementById("clSchoolId").value = id;

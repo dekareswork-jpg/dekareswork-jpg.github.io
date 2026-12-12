@@ -48,7 +48,7 @@
               <form class="gw-composer" id="gwForm">
                 <div class="gw-input-wrap">
                   <textarea id="aiPrompt" rows="2" aria-label="Fahrschulescope KI-Berater fragen"></textarea>
-                  <div class="gw-ph-ghost" id="gwGhost"><span id="gwGhostText"></span><span class="caret"></span></div>
+                  <div class="gw-ph-ghost" id="gwGhost" data-no-i18n><span id="gwGhostText"></span><span class="caret"></span></div>
                 </div>
                 <div class="gw-toolbar">
                   <div class="gw-chips">
@@ -641,21 +641,14 @@
     const activeAiChips = new Set();
 
     function getPromptPool() {
-      const l = window.FS_I18N ? window.FS_I18N.getLang() : "de";
-      if (l === "tr") {
-        return [
-          "Duisburg 47051'de Türkçe anlatan B197 kursu öner...",
-          "Berlin'de en hızlı boş kontenjan ve fiyatlar nasıl?",
-          "Ehliyet çevirme (Umschreibung) için adımlar ve ücretler neler?",
-          "München'de uygun fiyatlı sürücü kurslarını karşılaştır..."
-        ];
-      }
+      const T = window.FS_I18N;
+      const l = T ? T.getLang() : "de";
       return [
         "Suche B197 Automatik Fahrschule in Duisburg 47051 auf Türkisch...",
         "Welche Fahrschulen in Berlin haben aktuell freie Plätze?",
         "Was kostet Klasse B in München inkl. Sonderfahrten?",
         "Wo mache ich Erste Hilfe & Antrag in Köln?"
-      ];
+      ].map((s) => (T && l !== "de" ? T.translateText(s, l) : s));
     }
 
     let pIdx = 0, cIdx = 0, deleting = false;

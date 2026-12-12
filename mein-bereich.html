@@ -52,11 +52,6 @@
               <button class="btn btn-primary" type="submit">Einloggen</button>
               <div class="form-msg" id="slMsg" hidden></div>
             </form>
-            <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <small style="color:var(--subtle);font-weight:700;">Demo-Zugänge:</small>
-              <button type="button" class="mini-btn" onclick="fillStudentDemo('aylin@beispiel.de','Schueler2026!')">Ultra Demo (Aylin)</button>
-              <button type="button" class="mini-btn" onclick="fillStudentDemo('lukas@beispiel.de','Schueler2026!')">Pro Demo (Lukas)</button>
-            </div>
           </div>
 
           <div class="panel" id="registerBox">
@@ -259,11 +254,6 @@
         selectedPlan = code;
         renderGuestPlans();
         document.getElementById("registerBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
-      };
-
-      window.fillStudentDemo = (email, pass) => {
-        document.getElementById("slEmail").value = email;
-        document.getElementById("slPass").value = pass;
       };
 
       document.querySelectorAll("#stuDurSwitch .dur-btn").forEach((b) => {
