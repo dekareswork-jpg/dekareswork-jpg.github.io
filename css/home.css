@@ -650,3 +650,24 @@
 @media(max-width:900px){.k-ihk-stamp{display:none}}
 @media(max-width:640px){.k-ihk{grid-template-columns:1fr;padding:22px 20px;gap:16px}.k-ihk-btn{justify-content:center}}
 @media (prefers-reduced-motion:reduce){.k-ihk::after,.k-ihk-kick i,.k-ihk-btn::after,.k-ihk-stamp{animation:none}}
+
+/* Startseite: zwei Profi-Buttons nebeneinander (IHK + Code 95) */
+.k-prof{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin:22px 0 0}
+.k-prof .k-ihk{margin:0;grid-template-columns:1fr;align-content:end;min-height:250px;gap:16px}
+.k-prof .k-ihk-btn{justify-self:start}
+.k-prof .k-ihk-stamp{right:22px;top:18px}
+.k-c95{background:#0E3AAE;padding-bottom:58px}
+.k-c95::before{background:linear-gradient(200deg,rgba(14,58,174,.25),rgba(14,58,174,.93) 68%)}
+.k-c95::after{display:none}
+.k-c95 img{opacity:.8}
+.k-c95 .k-ihk-kick{color:#fff}
+.k-c95 .k-ihk-kick i{background:#fff;color:#0E3AAE;animation:none}
+.k-c95 .k-ihk-btn{background:#fff;color:#0E3AAE;box-shadow:0 12px 26px -10px rgba(0,0,0,.5)}
+.k-c95-road{position:absolute;left:0;right:0;bottom:0;height:12px;background:#1b2333;overflow:hidden}
+.k-c95-road::before{content:"";position:absolute;inset:4px 0;background:repeating-linear-gradient(90deg,#fff 0 34px,transparent 34px 68px);animation:kC95Road 1s linear infinite}
+.k-c95-truck{position:absolute;bottom:10px;left:-130px;width:118px;animation:kC95Truck 8s linear infinite}
+@keyframes kC95Road{to{transform:translateX(-68px)}}
+@keyframes kC95Truck{to{left:110%}}
+@media(max-width:900px){.k-prof{grid-template-columns:1fr}.k-prof .k-ihk-stamp{display:flex;width:76px;height:76px;font-size:11px}.k-prof .k-ihk-stamp b{font-size:20px}}
+@media(max-width:640px){.k-prof .k-ihk-btn{justify-self:stretch}.k-prof .k-ihk-stamp{display:none}}
+@media (prefers-reduced-motion:reduce){.k-c95-road::before,.k-c95-truck{animation:none}}
