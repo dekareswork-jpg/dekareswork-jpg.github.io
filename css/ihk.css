@@ -138,3 +138,47 @@ footer.p-foot a{color:var(--muted)}
 .ih .path h2{color:#fff}
 .ih .ticket h3,.ih .ih-card h3{font-family:"Plus Jakarta Sans",sans-serif;color:var(--ink)}
 .ih .tr-hero h3,.ih .cross h3{color:#fff}
+
+/* Code-95-Seite (gleiches Stylesheet) */
+/* ---------- Code 95 Seite ---------- */
+.c95-hero{position:relative;color:#fff;background:var(--blue2);overflow:hidden}
+.c95-hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;mix-blend-mode:luminosity}
+.c95-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,58,174,.2),rgba(14,58,174,.95) 85%)}
+.c95-hero .wrap{position:relative;z-index:2;padding:70px 20px 0}
+.c95-hero h1{font-size:clamp(52px,9vw,120px);margin:10px 0}
+.c95-hero .lead{font-size:18px;max-width:640px;color:rgba(255,255,255,.9)}
+.sign{display:inline-flex;align-items:center;gap:12px;background:#fff;color:var(--blue2);border-radius:10px;padding:8px 14px;font:400 22px Anton,sans-serif;border:3px solid var(--blue2);box-shadow:0 0 0 3px #fff}
+.sign .eu{background:var(--blue2);color:var(--yel);padding:2px 6px;border-radius:4px;font-size:14px}
+.c95-hero .road{position:relative;height:56px;margin-top:40px;background:#232A38}
+.c95-hero .road::before{inset:24px 0}
+.c95-hero .truck-run{bottom:6px;width:150px}
+.mods{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.mod{background:#fff;border-radius:18px;padding:18px;position:relative;overflow:hidden;border-top:6px solid var(--blue);box-shadow:0 10px 30px -18px rgba(11,18,32,.5);transition:transform .3s}
+.mod:hover{transform:translateY(-5px)}
+.mod .no{font:400 54px/1 Anton,sans-serif;color:#E4EAFB;position:absolute;right:12px;top:6px}
+.mod b{display:block;font-size:16px;margin:16px 0 6px;position:relative}.mod p{margin:0;font-size:13.5px;color:var(--muted);position:relative}
+.mod .h{display:inline-block;margin-top:10px;font-weight:800;font-size:12px;background:#E5ECFF;color:var(--blue2);padding:4px 8px;border-radius:8px}
+@media(max-width:960px){.mods{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.mods{grid-template-columns:1fr}}
+.calc{display:grid;grid-template-columns:1fr 1.2fr;gap:20px;align-items:center;background:#fff;border-radius:24px;padding:26px;box-shadow:var(--sh);margin-top:30px}
+.calc input{height:52px;border:2px solid var(--line);border-radius:12px;padding:0 14px;font:700 16px inherit;font-family:inherit;width:100%}
+.calc .out{background:var(--paper);border-radius:16px;padding:18px;font-weight:600}
+.calc .out b{font:400 34px Anton,sans-serif;display:block;color:var(--blue2)}
+.bar{height:12px;background:#E9E4D9;border-radius:99px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--grn),var(--amb),var(--crit));border-radius:99px;transition:width .6s}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+
+.c9 .road{position:relative;left:0;right:0;height:56px;background:#232A38;overflow:hidden;margin-top:40px}
+.c9 .road::before{content:"";position:absolute;inset:24px 0;background:repeating-linear-gradient(90deg,#fff 0 34px,transparent 34px 68px);animation:road 1s linear infinite}
+.c9 .truck-run{position:absolute;bottom:6px;left:-160px;width:150px;animation:c9truck 9s linear infinite}
+@keyframes c9truck{to{left:110%}}
+.ih .sec{padding:46px 0}.ih .sec h2{font-size:clamp(30px,4vw,48px);margin:0 0 6px;font-family:Anton,Oswald,sans-serif;font-weight:400}.ih .sec .sub{color:var(--muted);margin:0 0 22px}
+.c9 .c95-hero h1{color:#fff;font-family:Anton,Oswald,sans-serif;font-weight:400}
+.c9 .c95-hero h1 span{display:block;color:var(--yel)}
+.c9 .mod b{font-family:"Plus Jakarta Sans",sans-serif}
+.c9 .calc h3{font-family:Anton,Oswald,sans-serif;font-weight:400;text-transform:uppercase;font-size:34px;margin:0 0 8px}
+.c9 .c95-finder{grid-template-columns:1.3fr 1.3fr 1fr auto;margin-bottom:18px;box-shadow:var(--sh)}
+@media(max-width:960px){.c9 .c95-finder{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.c9 .c95-finder{grid-template-columns:1fr}}
+.c9 .c95-count{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.c9 .c95-count strong{font:400 30px Anton,Oswald,sans-serif;text-transform:uppercase}
+.c9 .c95-hero .ih-lead{font-size:18px;max-width:640px;color:rgba(255,255,255,.9);margin:0}
+.c9 .c95-hero .wrap{padding-bottom:6px}

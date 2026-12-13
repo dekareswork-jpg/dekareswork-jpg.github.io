@@ -1,4 +1,4 @@
-const CACHE = "fahrschulescope-v47";
+const CACHE = "fahrschulescope-v48";
 const PRECACHE = ["/css/app.css", "/img/hero-car-bg.jpg", "/js/data.js", "/js/i18n.js", "/js/app.js", "/js/hero-3d.js", "/js/wizard.js", "/index.html"];
 
 self.addEventListener("install", (e) => {

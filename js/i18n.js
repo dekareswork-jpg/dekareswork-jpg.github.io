@@ -72,7 +72,7 @@
   //   { phrases: { "Deutscher Text": "Übersetzung" }, patterns: { id: "Vorlage $1 $t2" }, weekdays: { Mo: "Mon" } }
   // Deutsch ist die Ausgangssprache und braucht kein Paket.
   // ---------------------------------------------------------------------------
-  const PACK_VERSION = "20261213";
+  const PACK_VERSION = "20261214";
   const PACKS = (window.FS_I18N_PACKS = window.FS_I18N_PACKS || {});
   const PACK_LOADING = {};
 
@@ -261,7 +261,7 @@
 
   function translateText(rawGerman, code) {
     if (!rawGerman || code === "de") return rawGerman;
-    const norm = rawGerman.replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
+    const norm = rawGerman.replace(/\u00ad/g, "").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
     if (!norm) return rawGerman;
     const translated = translateNorm(norm, packFor(code), 0);
     if (translated == null) return rawGerman;

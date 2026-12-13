@@ -15,7 +15,13 @@
       if (lang === "tr") { if (el.hasAttribute("data-trh")) el.innerHTML = el.getAttribute("data-trh"); else el.textContent = el.getAttribute("data-tr"); return; }
       el.innerHTML = ORIG.get(el);
       // andere Sprachen: Originaltext durch i18n.js übersetzen lassen
-      if (lang && lang !== "de" && window.FS_I18N && window.FS_I18N.translateElement) { el.removeAttribute("data-no-i18n"); window.FS_I18N.translateElement(el); el.setAttribute("data-no-i18n", ""); }
+      if (lang && lang !== "de" && window.FS_I18N) {
+        // ganzen Text übersetzen (Teile in <span> würden sonst einzeln und unvollständig übersetzt)
+        const whole = el.textContent.replace(/\u00ad/g, "").replace(/\s+/g, " ").trim();
+        const tr = window.FS_I18N.translateText(whole, lang);
+        if (tr !== whole) { el.textContent = tr; return; }
+        if (window.FS_I18N.translateElement) { el.removeAttribute("data-no-i18n"); window.FS_I18N.translateElement(el); el.setAttribute("data-no-i18n", ""); }
+      }
     });
   }
   window.addEventListener("fs:langchange", (e) => swap(e.detail && e.detail.lang));
