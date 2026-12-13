@@ -1,0 +1,140 @@
+/* IHK-Prüfungsfinder (eigener Look innerhalb der Website) */
+.ih{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+.ih section{padding:0}
+.ih h1,.ih h2,.ih h3{text-transform:none;letter-spacing:normal}
+.ih .disp{font-family:Anton,Oswald,Impact,sans-serif;text-transform:uppercase;font-weight:400;line-height:.95;letter-spacing:.01em}
+.ih img{max-width:100%;display:block}
+/* Demo v20 – Profi-Fahrer: IHK-Prüfungsfinder & Code 95 Weiterbildung */
+ .ih{--ink:#0B1220;--ink2:#1E293B;--muted:#5B6476;--paper:#F6F3EC;--line:#E4DED2;--blue:#1B4FD8;--blue2:#0E3AAE;--red:#E8512A;--yel:#FFD21F;--yel2:#F5B800;--grn:#12A150;--amb:#F59E0B;--crit:#E11D48;--r:18px;--sh:0 18px 40px -18px rgba(11,18,32,.45)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.disp{font-family:Anton,Oswald,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase;line-height:.95;font-weight:400}
+/* buttons */
+.btn-x{position:relative;display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:14px;font-weight:800;font-size:15.5px;text-decoration:none;border:0;cursor:pointer;overflow:hidden;isolation:isolate;transition:transform .2s}
+.btn-x:hover{transform:translateY(-2px)}
+.btn-x .arr{transition:transform .25s}.btn-x:hover .arr{transform:translateX(5px)}
+.btn-x::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:shine 2.6s ease-in-out infinite;z-index:1}
+@keyframes shine{0%{left:-60%}55%,100%{left:130%}}
+.btn-yel{background:var(--yel);color:var(--ink);box-shadow:0 10px 24px -8px rgba(255,210,31,.7)}
+.btn-blue{background:#fff;color:var(--blue2)}
+.btn-ink{background:var(--ink);color:#fff}
+/* road dashes animation for Code 95 tile */
+.road{position:absolute;left:0;right:0;bottom:0;height:10px;background:#1b2333;overflow:hidden}
+.road::before{content:"";position:absolute;inset:3px 0;background:repeating-linear-gradient(90deg,#fff 0 34px,transparent 34px 68px);animation:road 1s linear infinite}
+@keyframes road{to{transform:translateX(-68px)}}
+/* ---------- IHK-Seite ---------- */
+.ihk-hero{position:relative;color:#fff;background:var(--ink);overflow:hidden}
+.ihk-hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transform:scale(1.04);animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.14) translate(-2%,1%)}}
+.ihk-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,18,32,.96) 0%,rgba(11,18,32,.7) 50%,rgba(11,18,32,.25));pointer-events:none}
+.ihk-hero .wrap{position:relative;z-index:2;padding-top:64px;padding-bottom:40px}
+.ihk-hero .kick{display:inline-flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase;color:var(--yel)}
+.ihk-hero h1{font-size:clamp(48px,8vw,104px);margin:14px 0 10px}
+.ihk-hero h1 span{color:var(--yel);display:block}
+.ihk-hero .ih-lead{font-size:18px;max-width:620px;color:rgba(255,255,255,.85);margin:0 0 22px}
+.hstats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.hstats>span{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;background:rgba(255,255,255,.06)}
+.hstats>span b{color:var(--yel)}
+/* finder bar */
+.finder{background:#fff;color:var(--ink);border-radius:22px;padding:16px;display:grid;grid-template-columns:1.3fr 1.4fr 1fr auto;gap:12px;align-items:end;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.finder label{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px 4px}
+.finder input,.finder select{width:100%;height:48px;border:2px solid var(--line);border-radius:12px;padding:0 14px;font:600 15px inherit;font-family:inherit;background:#FBFAF7}
+.finder input:focus,.finder select:focus{outline:none;border-color:var(--blue)}
+.seg{display:flex;background:#F1EDE4;border-radius:12px;padding:4px;height:48px}
+.seg button{flex:1;border:0;background:transparent;border-radius:9px;font:800 13px inherit;font-family:inherit;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--ink);color:#fff}
+@media(max-width:960px){.finder{grid-template-columns:1fr 1fr}.finder .go{grid-column:1/-1}}
+@media(max-width:560px){.finder{grid-template-columns:1fr}}
+.toggle{display:flex;align-items:center;gap:10px;margin-top:14px;color:rgba(255,255,255,.85);font-weight:600;font-size:14px;cursor:pointer}
+.toggle input{width:18px;height:18px;accent-color:var(--yel)}
+/* tabs */
+.tabs{position:sticky;top:68px;z-index:40;background:var(--paper);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.tabs button{flex:none;border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font:800 14px inherit;font-family:inherit;cursor:pointer;display:flex;gap:8px;align-items:center}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabs button .n{background:var(--yel);color:var(--ink);border-radius:999px;font-size:11px;padding:2px 7px}
+.pane{display:none;padding:34px 0 50px}.pane.on{display:block;animation:fadeUp .45s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.res-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.res-head h2{font-size:clamp(28px,3.6vw,42px);margin:0}
+.res-head small{color:var(--muted);font-weight:600}
+.demo-note{display:inline-block;background:#FFF5CC;border:1px dashed var(--yel2);color:#7A5B00;font-weight:700;font-size:12.5px;border-radius:10px;padding:6px 10px}
+/* exam tickets */
+.tickets{display:grid;gap:14px}
+.ticket{position:relative;display:grid;grid-template-columns:120px 1fr 320px;background:#fff;border-radius:20px;box-shadow:0 10px 30px -18px rgba(11,18,32,.5);overflow:hidden;animation:fadeUp .5s ease both}
+.ticket .date{background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 8px;position:relative}
+.ticket .date b{font:400 50px/1 Anton,sans-serif}
+.ticket .date span{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:var(--yel)}
+.ticket .date small{font-size:12px;color:rgba(255,255,255,.7);margin-top:4px}
+.ticket .date::after{content:"";position:absolute;right:-9px;top:0;bottom:0;width:18px;background:radial-gradient(circle at 9px 12px,var(--paper) 7px,transparent 7.5px) 0 0/18px 24px repeat-y}
+.ticket .mid{padding:18px 22px}
+.ticket .mid h3{margin:0 0 4px;font-size:19px}
+.ticket .mid .where{color:var(--muted);font-weight:600;font-size:14px;margin-bottom:10px}
+.ih-tags{display:flex;flex-wrap:wrap;gap:6px}
+.ih-tag{font-size:12px;font-weight:800;padding:5px 9px;border-radius:8px;background:#F1EDE4}
+.ih-tag.t-type{background:#E5ECFF;color:var(--blue2)}
+.ih-tag.t-fee{background:#E7F7EE;color:#0B7A3B}
+.ih-tag.t-lang{background:#FFF1E8;color:#B23B12}
+.ticket .side{border-left:2px dashed var(--line);padding:14px 18px;display:grid;grid-template-columns:76px 1fr;grid-template-rows:auto auto;column-gap:14px;row-gap:8px;align-items:center}
+.ticket .side .ring{grid-row:1/3}.ticket .side .dl{text-align:left}.ticket .side .btn-x{justify-self:start}
+.ring{--p:50;--c:var(--grn);width:76px;height:76px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#EEE9DF 0);display:grid;place-items:center}
+.ring div{width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;line-height:1}
+.ring b{font:400 22px Anton,sans-serif;display:block}
+.ring small{font-size:9.5px;font-weight:800;color:var(--muted);text-transform:uppercase}
+.dl{font-size:12px;font-weight:700;color:var(--muted)}
+.ticket.closed{opacity:.6}.ticket.closed .date{background:#64748B}
+.ticket.urgent .ring{animation:pulse 1.4s ease-in-out infinite}
+.btn-sm{padding:10px 14px;font-size:13.5px;border-radius:11px}
+@media(max-width:760px){.ticket{grid-template-columns:92px 1fr}.ticket .side{grid-column:1/-1;border-left:0;border-top:2px dashed var(--line)}.ticket .date b{font-size:40px}}
+/* path timeline */
+.path{background:var(--ink);color:#fff;padding:60px 0;position:relative;overflow:hidden}
+.path h2{font-size:clamp(32px,4.6vw,56px);margin:0 0 30px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
+.steps::before{content:"";position:absolute;top:34px;left:6%;right:6%;height:6px;background:repeating-linear-gradient(90deg,var(--yel) 0 22px,transparent 22px 40px);border-radius:6px;animation:road 1.4s linear infinite reverse}
+.step{position:relative;text-align:center}
+.step .dot{width:68px;height:68px;margin:0 auto 12px;border-radius:50%;background:var(--yel);color:var(--ink);display:grid;place-items:center;font:400 26px Anton,sans-serif;box-shadow:0 0 0 8px var(--ink)}
+.step b{display:block;font-size:15.5px;margin-bottom:4px}.step p{margin:0;font-size:13.5px;color:rgba(255,255,255,.72)}
+@media(max-width:860px){.steps{grid-template-columns:1fr;gap:18px}.steps::before{display:none}.step{display:grid;grid-template-columns:68px 1fr;gap:14px;text-align:left;align-items:center}.step .dot{margin:0}}
+/* list cards (Schulungsstätten / TR) */
+.ih-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.ih-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(11,18,32,.5);display:flex;flex-direction:column;transition:transform .3s}
+.ih-card:hover{transform:translateY(-4px)}
+.ih-card .ph{height:150px;position:relative;overflow:hidden}
+.ih-card .ph img{width:100%;height:100%;object-fit:cover}
+.ih-card .ph .flag{position:absolute;left:12px;top:12px;background:var(--yel);color:var(--ink);font-weight:800;font-size:12px;padding:5px 9px;border-radius:8px}
+.ih-card .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ih-card h3{margin:0;font-size:18px}.ih-card .meta{color:var(--muted);font-size:13.5px;font-weight:600}
+.ih-card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}
+.ih-card .price{font:400 26px Anton,sans-serif}
+/* TR prep */
+.tr-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center;margin-bottom:24px;background:linear-gradient(120deg,#E30A17,#B5000E);color:#fff;border-radius:26px;padding:30px;position:relative;overflow:hidden}
+.tr-hero h3{font-size:clamp(30px,4vw,48px);margin:0 0 10px}
+.tr-hero p{margin:0;color:rgba(255,255,255,.88)}
+.tr-hero .moon{position:absolute;right:-40px;top:-40px;width:220px;height:220px;border-radius:50%;box-shadow:-34px 0 0 0 rgba(255,255,255,.12);opacity:.9}
+.gloss{background:rgba(255,255,255,.12);border-radius:16px;padding:14px;display:grid;gap:8px;font-size:14px}
+.gloss div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:6px}
+.gloss div:last-child{border:0}
+.gloss .flip{animation:flip 4s ease-in-out infinite}
+@keyframes flip{0%,45%{opacity:1}50%,95%{opacity:.35}}
+@media(max-width:860px){.tr-hero{grid-template-columns:1fr}}
+.check{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:22px}
+.check div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;font-weight:700;font-size:14px;display:flex;gap:10px}
+.check div::before{content:"✓";color:var(--grn);font-weight:900}
+.cross{margin:40px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:24px;padding:26px 28px}
+.cross h3{font-size:30px;margin:0}
+.sec{padding:46px 0}.sec h2{font-size:clamp(30px,4vw,48px);margin:0 0 6px}.sec .sub{color:var(--muted);margin:0 0 22px}
+footer.p-foot{padding:30px 0 50px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+footer.p-foot a{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.ticket .mid{display:flex;flex-direction:column;justify-content:center}
+.ih .new{background:var(--yel);color:var(--ink);padding:3px 8px;border-radius:6px;animation:ihPulse 1.6s ease-in-out infinite;display:inline-block}
+@keyframes ihPulse{50%{transform:scale(1.12)}}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.ih-credit{font-size:11.5px;color:var(--muted);padding:18px 0 34px}
+.ih-credit a{text-decoration:underline}
+.ih .ihk-hero h1{color:#fff;margin:14px 0 10px}
+.ih section.pane{padding:34px 0 50px}
+.ih section.path{padding:60px 0}
+.ih .path h2{color:#fff}
+.ih .ticket h3,.ih .ih-card h3{font-family:"Plus Jakarta Sans",sans-serif;color:var(--ink)}
+.ih .tr-hero h3,.ih .cross h3{color:#fff}
