@@ -166,6 +166,7 @@
           <nav class="nav-links" aria-label="Hauptnavigation">
             ${navA("suche.html", "nav_search", "Fahrschule finden")}
             ${navA("kod95.html", "nav_code95", "Code 95")}
+            <a href="/ihk-pruefung.html" class="nav-ihk ${curPath === "ihk-pruefung.html" ? "active" : ""}">IHK-Prüfung<i>NEU</i></a>
             ${navA("dokumente.html", "nav_docs", "Dokumente")}
             ${navA("wissen.html", "nav_knowledge", "Wissen")}
             ${navA("service-center.html", "nav_service", "Service Center")}
