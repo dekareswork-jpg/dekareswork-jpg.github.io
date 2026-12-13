@@ -623,3 +623,30 @@
 .i-brand span { border: 1.5px solid #18181B; background: #FFD400; color: #111; font-weight: 800; box-shadow: 3px 3px 0 #18181B; }
 .v12-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 16px; border-radius: 10px; cursor: pointer; font-family: "Plus Jakarta Sans", sans-serif; font-size: .88rem; border: 1.5px solid #18181B !important; background: #FFFDF8 !important; color: #111 !important; box-shadow: 3px 3px 0 #18181B; font-weight: 800 !important; }
 .i-replay { bottom: 70px; }
+
+/* Startseite: Einstieg IHK-Prüfungsfinder (animierter Button) */
+@property --kia{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes kIhkSpin{to{--kia:360deg}}
+@keyframes kIhkPulse{50%{transform:scale(1.12)}}
+@keyframes kIhkShine{0%{left:-60%}55%,100%{left:130%}}
+@keyframes kIhkStamp{0%,100%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(-6deg) scale(1.07)}}
+.k-ihk{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;margin:22px 0 0;padding:26px 30px;min-height:170px;border-radius:24px;overflow:hidden;isolation:isolate;color:#fff;text-decoration:none;background:#0B1220;box-shadow:0 22px 44px -22px rgba(11,18,32,.65);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.k-ihk:hover{transform:translateY(-4px)}
+.k-ihk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.5;transition:transform 6s ease}
+.k-ihk:hover img{transform:scale(1.07)}
+.k-ihk::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(11,18,32,.96) 0%,rgba(11,18,32,.78) 55%,rgba(11,18,32,.35))}
+.k-ihk::after{content:"";position:absolute;inset:0;border-radius:24px;padding:3px;background:conic-gradient(from var(--kia),#FFD21F,transparent 30%,#E8512A 50%,transparent 70%,#FFD21F);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:kIhkSpin 4s linear infinite;pointer-events:none}
+.k-ihk-txt{display:flex;flex-direction:column;gap:6px;max-width:640px}
+.k-ihk-kick{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#FFD21F}
+.k-ihk-kick i{font-style:normal;background:#FFD21F;color:#0B1220;padding:3px 8px;border-radius:6px;letter-spacing:.06em;animation:kIhkPulse 1.6s ease-in-out infinite}
+.k-ihk-h{font-family:Anton,Oswald,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,4vw,50px);line-height:.95}
+.k-ihk-p{color:rgba(255,255,255,.85);font-size:15px;font-weight:500}
+.k-ihk-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;background:#FFD21F;color:#0B1220;font-weight:800;font-size:16px;padding:16px 24px;border-radius:14px;box-shadow:0 12px 26px -8px rgba(255,210,31,.7);white-space:nowrap}
+.k-ihk-btn svg{width:18px;height:18px;transition:transform .25s}
+.k-ihk:hover .k-ihk-btn svg{transform:translateX(5px)}
+.k-ihk-btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:kIhkShine 2.6s ease-in-out infinite}
+.k-ihk-stamp{position:absolute;right:220px;top:16px;width:92px;height:92px;border-radius:50%;border:3px dashed #FFD21F;color:#FFD21F;display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 13px/1 Anton,Oswald,sans-serif;text-transform:uppercase;animation:kIhkStamp 2.8s ease-in-out infinite;opacity:.9}
+.k-ihk-stamp b{font-size:26px;font-weight:400}
+@media(max-width:900px){.k-ihk-stamp{display:none}}
+@media(max-width:640px){.k-ihk{grid-template-columns:1fr;padding:22px 20px;gap:16px}.k-ihk-btn{justify-content:center}}
+@media (prefers-reduced-motion:reduce){.k-ihk::after,.k-ihk-kick i,.k-ihk-btn::after,.k-ihk-stamp{animation:none}}

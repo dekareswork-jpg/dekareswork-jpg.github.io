@@ -191,6 +191,7 @@
         <div class="mob-drawer" id="mobDrawer">
           <a href="/suche.html">Fahrschule finden</a>
           <a href="/kod95.html">Code 95 Kurse &amp; Prüfungen</a>
+          <a href="/ihk-pruefung.html">IHK-Prüfungsfinder</a>
           <a href="/fuehrerschein.html">Dein Weg (Erste Hilfe &amp; Amt)</a>
           <a href="/dokumente.html">Document Center (Vorlagen)</a>
           <a href="/wissen.html">Wissensdatenbank &amp; Videos</a>
