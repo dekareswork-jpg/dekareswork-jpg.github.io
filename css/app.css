@@ -1181,3 +1181,22 @@ footer.site-footer { margin-top: 64px; border-top: 1.5px solid var(--line); back
     transition-duration: 0.01ms !important;
   }
 }
+
+/* IHK-Chip in der Navigation (dreht sich, NEU-Badge) */
+@property --navA{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes navIhkSpin{to{--navA:360deg}}
+@keyframes navIhkPulse{50%{transform:scale(1.12)}}
+.nav-ihk{position:relative;display:inline-flex !important;align-items:center;gap:6px;padding:6px 12px !important;border-radius:999px;background:#0B1220;color:#fff !important;isolation:isolate;overflow:hidden;white-space:nowrap}
+.nav-ihk::before{content:"";position:absolute;inset:-2px;background:conic-gradient(from var(--navA),#FFCC1A,#E8512A,#1B4FD8,#FFCC1A);z-index:-2;animation:navIhkSpin 3s linear infinite}
+.nav-ihk::after{content:"";position:absolute;inset:2px;border-radius:999px;background:#0B1220;z-index:-1}
+.nav-ihk i{font-style:normal;font-size:10px;font-weight:800;background:#FFCC1A;color:#0B1220;padding:2px 6px;border-radius:6px;animation:navIhkPulse 1.6s ease-in-out infinite}
+.nav-ihk:hover{color:#FFCC1A !important}
+.nav-links a.nav-ihk.active::after{display:none}
+@media (prefers-reduced-motion:reduce){.nav-ihk::before,.nav-ihk i{animation:none}}
+/* Kopfzeile: nichts mehr abschneiden auf mittleren Breiten */
+@media (max-width: 1560px){ .nav-cta .btn-primary{display:none} .nav-cta .btn-ghost-dark + .btn-ghost-dark{display:none} }
+@media (max-width: 1440px){ .nav-cta .btn-ghost-dark{display:none} .nav-links{gap:18px} }
+@media (max-width: 1200px){ .nav-links{display:none} .mob-toggle{display:inline-flex} }
+@media (max-width: 1760px){ html:not([lang=de]) .nav-cta .btn-primary, html:not([lang=de]) .nav-cta .btn-ghost-dark + .btn-ghost-dark{display:none} }
+@media (max-width: 1600px){ html:not([lang=de]) .nav-cta .btn-ghost-dark{display:none} }
+@media (max-width: 1360px){ html:not([lang=de]) .nav-links{display:none} html:not([lang=de]) .mob-toggle{display:inline-flex} }

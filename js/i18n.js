@@ -72,7 +72,7 @@
   //   { phrases: { "Deutscher Text": "Übersetzung" }, patterns: { id: "Vorlage $1 $t2" }, weekdays: { Mo: "Mon" } }
   // Deutsch ist die Ausgangssprache und braucht kein Paket.
   // ---------------------------------------------------------------------------
-  const PACK_VERSION = "20261214";
+  const PACK_VERSION = "20261215";
   const PACKS = (window.FS_I18N_PACKS = window.FS_I18N_PACKS || {});
   const PACK_LOADING = {};
 

@@ -41,7 +41,7 @@
     host.className = "navbar c-nav";
     host.innerHTML = '<div class="container c-nav-in">' +
       '<a class="c-brand" href="/">' + LOGO + '<span><b>Fahrschulescope</b><em>Vergleichsportal • DE</em></span></a>' +
-      '<nav class="c-links" aria-label="Hauptnavigation">' + navLinks + '</nav>' +
+      '<nav class="c-links" aria-label="Hauptnavigation">' + navLinks + '<i class="k-sep" aria-hidden="true">•</i><a class="nav-ihk" href="/ihk-pruefung.html">IHK-Prüfung<i>NEU</i></a></nav>' +
       '<div class="c-right">' + langMenu(lang) +
       '<a class="c-icon" href="/suche.html" aria-label="Suche">' + SEARCH + '</a><a class="c-login" href="/mein-bereich.html">Anmelden</a>' +
       '<a class="c-cta" href="/suche.html">Kostenlos vergleichen ' + ARROW + '</a><button type="button" class="c-burger" id="cBurger" aria-label="Menü" aria-expanded="false">' + BURGER + '</button></div></div>' +
